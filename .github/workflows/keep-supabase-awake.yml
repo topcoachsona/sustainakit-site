@@ -1,0 +1,19 @@
+# Supabase pauses free projects after about a week without activity.
+# This job makes one small read request every three days so the database stays awake.
+name: Keep Supabase awake
+on:
+  schedule:
+    - cron: "17 6 */3 * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ping Supabase
+        run: |
+          URL=$(grep -o "SUPABASE_URL: *'[^']*'" js/config.js | cut -d"'" -f2)
+          KEY=$(grep -o "SUPABASE_ANON_KEY: *'[^']*'" js/config.js | cut -d"'" -f2)
+          curl -sS -f -X POST "$URL/rest/v1/rpc/get_quiz" \
+            -H "apikey: $KEY" -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" \
+            -d '{"p_module":1,"p_lang":"en"}' -o /dev/null && echo "Supabase is awake"

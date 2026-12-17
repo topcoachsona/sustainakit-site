@@ -1,0 +1,422 @@
+{
+ "PILLARS": [
+  {
+   "k": "ENV",
+   "n": "Environmental",
+   "d": "protect nature · reduce emissions · save resources"
+  },
+  {
+   "k": "ECO",
+   "n": "Economic",
+   "d": "reduce costs and losses · support local economies · long-term viability"
+  },
+  {
+   "k": "SOC",
+   "n": "Social",
+   "d": "fairness · health · food culture · worker well-being · equal access"
+  }
+ ],
+ "CARDS": [
+  "Building this week's training menu around whatever a nearby farm has freshly harvested",
+  "Preheating the oven a full hour before the first dish actually goes in",
+  "Throwing away 3 kg of unsold bread at the end of every day",
+  "Hiring a local supplier who pays fair wages to all their workers",
+  "Planning a seasonal menu that changes every month with local products",
+  "Teaching a recipe from a local or regional food tradition",
+  "Flying in avocados from overseas for a January tasting menu instead of choosing local seasonal produce",
+  "Running the dishwasher half-full instead of waiting until it is full",
+  "Recording and monitoring food waste after every practical training session",
+  "Ensuring all kitchen staff have safe working conditions and fair break times",
+  "Replacing single-use plastic cups with reusable glasses in the school canteen",
+  "Choosing the cheapest ingredients regardless of their origin or quality",
+  "Inviting a local organic farmer to speak to students about their work",
+  "Introducing a plant-based dish to the school's weekly training menu",
+  "Offering a nutritious meal at a price accessible to all students"
+ ],
+ "DIMS": [
+  [
+   "Ingredient sourcing",
+   "where and how ingredients are bought (local, seasonal, certified, fair)"
+  ],
+  [
+   "Food waste & resources",
+   "how much is wasted and how efficiently water and energy are used"
+  ],
+  [
+   "Sustainability in teaching",
+   "how much sustainability content actually appears in lessons"
+  ],
+  [
+   "Leadership & role modelling",
+   "whether staff visibly practise what they teach"
+  ],
+  [
+   "Student participation",
+   "whether learners have a real say in sustainability decisions"
+  ],
+  [
+   "Green jobs preparation",
+   "whether training connects to emerging green job profiles"
+  ]
+ ],
+ "SHORT": [
+  "Sourcing",
+  "Food waste",
+  "Teaching",
+  "Leadership",
+  "Participation",
+  "Green jobs"
+ ],
+ "FW": [
+  {
+   "k": "GD",
+   "n": "European Green Deal",
+   "d": "Climate neutrality, reducing emissions, sustainable development",
+   "url": "https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/european-green-deal_en"
+  },
+  {
+   "k": "F2F",
+   "n": "Farm to Fork Strategy",
+   "d": "Sustainable food chain, local sourcing, less food waste, healthier food",
+   "url": "https://food.ec.europa.eu/horizontal-topics/farm-fork-strategy_en"
+  },
+  {
+   "k": "CE",
+   "n": "Circular Economy Action Plan",
+   "d": "Keep resources in use, reduce packaging, zero-waste kitchen thinking",
+   "url": "https://environment.ec.europa.eu/strategy/circular-economy-action-plan_en"
+  },
+  {
+   "k": "SK",
+   "n": "EU Skills Agenda",
+   "d": "Green and digital skills, VET modernisation, labour market alignment",
+   "url": "https://employment-social-affairs.ec.europa.eu/policies-and-activities/skills-and-qualifications/european-skills-agenda_en"
+  }
+ ],
+ "POLICIES": [
+  [
+   "Reducing EU food waste by 50% by 2030 at retail and consumer level",
+   "F2F"
+  ],
+  [
+   "Using at least 25% of EU agricultural land for organic farming by 2030",
+   "F2F"
+  ],
+  [
+   "Keeping materials in use longer by designing out waste from the start",
+   "CE"
+  ],
+  [
+   "Reducing greenhouse gas emissions to net zero across the EU by 2050",
+   "GD"
+  ],
+  [
+   "Supporting learners and workers to develop green skills for the transition",
+   "SK"
+  ],
+  [
+   "Improving food labelling so consumers understand environmental impact",
+   "F2F"
+  ],
+  [
+   "Reducing single-use plastics and unnecessary packaging in food service",
+   "CE"
+  ],
+  [
+   "Aligning VET and education with green economy and employer needs",
+   "SK"
+  ],
+  [
+   "Shortening food supply chains and increasing use of seasonal local produce",
+   "F2F"
+  ],
+  [
+   "Developing new professional profiles combining culinary and sustainability management",
+   "SK"
+  ],
+  [
+   "Treating food by-products as resources: composting, recycling, reuse",
+   "CE"
+  ],
+  [
+   "Promoting plant-based diets and reducing the environmental footprint of food",
+   "F2F"
+  ]
+ ],
+ "STORIES": [
+  [
+   "Germany",
+   "Several culinary VET schools in the dual system partnered with eco-certified restaurants. Apprentices actively monitor waste, optimise menus and manage sustainable procurement as part of daily training. Sustainability is treated as a professional norm, not an extra topic.",
+   "Handbook p. 30"
+  ],
+  [
+   "France",
+   "Culinary VET centres adopted a whole-school approach: food waste is measured after every session, local producers supply training kitchens, and surplus food goes to food banks. Students lead awareness campaigns. Resulted in measurable food waste reductions.",
+   "Handbook p. 30"
+  ],
+  [
+   "Italy",
+   "Culinary VET centres integrate sustainability by connecting it with local food traditions, regional identity, and the Mediterranean diet, emphasising seasonal and locally sourced ingredients, traditional preservation methods and respectful use of raw materials.",
+   "Handbook p. 31"
+  ],
+  [
+   "Austria & Belgium",
+   "Strong cooperation between culinary VET centres and industry partners – including eco-certified hotels, restaurants and catering companies – trains learners in sustainable procurement, ethical sourcing, energy efficiency and compliance with environmental standards.",
+   "Handbook p. 31"
+  ],
+  [
+   "Nordic countries",
+   "Culinary VET centres in Sweden, Finland and Denmark treat sustainability as an inherent part of culinary quality rather than an extra requirement. Training emphasises plant-forward menus, sustainable fish sourcing, seasonal cooking and strict resource management, and learners regularly analyse the environmental impact of dishes.",
+   "Handbook p. 30"
+  ],
+  [
+   "The Netherlands",
+   "Culinary VET centres apply circular economy principles in training kitchens. Students work on zero-waste cooking, creative reuse of by-products and sustainable packaging alternatives, often redesigning menus in cooperation with local restaurants and food entrepreneurs. These projects are linked to assessment.",
+   "Handbook p. 31"
+  ]
+ ],
+ "CAUSES": [
+  "Over-preparation",
+  "Spoilage",
+  "Over-portioning",
+  "Plate waste",
+  "Other"
+ ],
+ "ACTS": [
+  {
+   "id": "a1",
+   "n": "Activity 1",
+   "t": "Sorting the Three Pillars",
+   "ref": "Handbook: Module 1, Topic 1 – Foundations of Sustainability in the Culinary Sector",
+   "obj": "Learners take real culinary decisions and work out which of the three pillars each one affects, environmental, economic or social, and judge whether the practice is sustainable or not.",
+   "what": "In groups, they receive fifteen Action Cards describing real kitchen situations and place each one on the Three Pillars Map, explaining whether the practice is sustainable and why. Cards affecting more than one pillar go in the overlapping area. Groups debate their placements and present the most contested cards.",
+   "where": "Classroom, desk-based",
+   "group": "Individual, then groups of 3–4",
+   "dur": "45–50 min",
+   "mat": "Action Cards (Annex 1A), Three Pillars Map (Annex 1B), pens/markers, sticky notes.",
+   "steps": [
+    [
+     "a · Introduction",
+     "10",
+     10,
+     [
+      "Teacher introduces the three pillars from Handbook pp. 7–8 (Environmental, Economic, and Social), then distributes the Map and cards face-down. Some cards belong to more than one pillar."
+     ]
+    ],
+    [
+     "b · Individual sorting",
+     "8–10",
+     10,
+     [
+      "Each learner reads the cards alone, noting which pillar each affects most and whether the practice is sustainable, and why. Working alone first means everyone forms a view before the group decides."
+     ]
+    ],
+    [
+     "c · Group debate",
+     "15",
+     15,
+     [
+      "Groups compare notes and place the cards on the shared map together, discussing until they reach consensus (Handbook pp. 9–10). Teacher asks: what does this action change, for nature, for costs, or for people?"
+     ]
+    ],
+    [
+     "d · Presentations",
+     "10",
+     10,
+     [
+      "Each group presents its 2–3 most debated cards: what made them difficult, what settled the debate? Connect to Topic 1.3 (p. 11): is sustainability applied consistently across EU VET schools?"
+     ]
+    ],
+    [
+     "e · Individual closure",
+     "5",
+     5,
+     [
+      "Each learner writes one unsustainable practice they recognise in their own school and which pillar it affects most. Why must all three pillars be addressed together? (p. 8)"
+     ]
+    ]
+   ],
+   "refl": [
+    "What surprised me most about where a card ended up?",
+    "Which decision improves one pillar but harms another?",
+    "Which pillar is least visible in my school’s everyday work?",
+    "Does my school integrate sustainability like other EU VET schools? (Topic 1.3)"
+   ]
+  },
+  {
+   "id": "a2",
+   "n": "Activity 2",
+   "t": "Scoring Our Own School",
+   "ref": "Handbook: Module 1, Topic 2 – Role of Culinary VET Centres in Promoting Sustainable Transformation (pp. 14–23)",
+   "obj": "Learners score their own school against six sustainability dimensions, see where it acts as a change agent, and propose one concrete improvement for its weakest area.",
+   "what": "Each learner scores the school with evidence, compares with a partner, agrees a shared score, and plots the class result on a large Compass. In pairs, they pick the lowest-scoring dimension and propose one specific, realistic improvement.",
+   "where": "Classroom",
+   "group": "Individual → pairs → plenary",
+   "dur": "45–55 min",
+   "mat": "Sustainability Compass Worksheet (Annex 2A), Facilitator Quick-Reference Sheet (Annex A2), pens/markers, flipchart Compass template.",
+   "steps": [
+    [
+     "a · Introduction",
+     "8–10",
+     10,
+     [
+      "Teacher presents VET as agent of change (pp. 14–16), evolving green job profiles (pp. 16–18), and the eight principles of a sustainability-oriented school culture (pp. 18–21), then distributes the Compass Worksheet."
+     ]
+    ],
+    [
+     "b · Individual scoring",
+     "10–12",
+     12,
+     [
+      "Each learner scores 1–5 on six dimensions, with 1–2 sentences of evidence per score. Scores should reflect reality, not what learners wish were true."
+     ]
+    ],
+    [
+     "c · Pair comparison",
+     "8–10",
+     10,
+     [
+      "Where scores differ by 2+ points, learners discuss the evidence and may revise, agreeing one shared score to report."
+     ]
+    ],
+    [
+     "d · Class compass",
+     "8–10",
+     10,
+     [
+      "Teacher plots agreed scores on the flip chart Compass. “Are we balanced, or strong in some areas and weak in others?”"
+     ]
+    ],
+    [
+     "e · Action proposal",
+     "7–8",
+     8,
+     [
+      "Pairs select the lowest-scoring dimension and propose one specific, realistic improvement — not “use more local products” but “replace Wednesday’s imported tomatoes with local-market tomatoes when available.” Completed in the Action Box (Annex 2A)."
+     ]
+    ],
+    [
+     "f · Presentations & closure",
+     "5",
+     5,
+     [
+      "Pairs share proposals; teacher links each to Handbook Topic 2.3 (pp. 18–21).",
+      "Which of the eight principles does it address?"
+     ]
+    ]
+   ],
+   "refl": [
+    "Which dimension scored lower or higher than I expected? Why?",
+    "Can I name someone who already models sustainable behaviour?",
+    "Which green job profile (pp. 16–18) interests me most?",
+    "Which of the eight principles (pp. 18–21) does my school follow?"
+   ],
+   "prompts": [
+    "“What is the evidence behind that score – what have you actually seen?”",
+    "“Does the shape of our class compass surprise you? Why might that be?”",
+    "“Is this proposal specific enough that someone could act on it tomorrow?”"
+   ],
+   "notes": [
+    [
+     "If time is short",
+     "Steps a–d are the core of the activity. Step e (Action proposal) can be assigned as homework if the lesson is running over. Keep step b timed strictly — a visible countdown helps."
+    ]
+   ]
+  },
+  {
+   "id": "a3",
+   "n": "Activity 3",
+   "t": "Policy Into Practice",
+   "ref": "Handbook: Module 1, Topic 3 – EU and National Policies Supporting Sustainability in Culinary Training (pp. 24–32)",
+   "obj": "Learners match EU policy measures to the correct sustainability framework, analyse a real European VET success story, and apply lessons to their own context.",
+   "what": "Groups match Policy Cards to a framework on a Placemat, then analyse a Success Story Card: which frameworks it reflects, what made it work, what their school could learn. Each group proposes one concrete change implied by a chosen policy measure.",
+   "where": "Classroom, desk-based",
+   "group": "Groups of 3–4 throughout",
+   "dur": "45–55 min",
+   "mat": "Policy Cards (Annex 3A), Policy Framework Placemat (Annex 3B), Success Story Cards (Annex 3C), Application Worksheet (Annex 3D), pens/markers.",
+   "steps": [
+    [
+     "a · Introduction",
+     "8–10",
+     10,
+     [
+      "Teacher presents the four EU frameworks (pp. 24–26): European Green Deal, Farm to Fork Strategy, Circular Economy Action Plan, EU Skills Agenda. Distribute Policy Cards and Placemats. Keep it short — link to official policy pages instead."
+     ]
+    ],
+    [
+     "b · Policy matching game",
+     "10",
+     10,
+     [
+      "Groups place each Policy Card under the framework it belongs to most; cards linking to more than one go in between with a justification. Time-saving tip: keep this brief and protect time for the success story analysis."
+     ]
+    ],
+    [
+     "c · Validation",
+     "5",
+     5,
+     [
+      "Groups check placements with the teacher, who confirms the correct framework (answer key in Annex A3) and clarifies overlapping cards."
+     ]
+    ],
+    [
+     "d · Success story analysis & application",
+     "15–18",
+     18,
+     [
+      "Each group reads its Success Story Card and answers: which EU framework(s) does it reflect? What was the key success factor? What can our school learn? They complete the Application Worksheet (Annex 3D)."
+     ]
+    ],
+    [
+     "e · Presentations & closure",
+     "8–10",
+     10,
+     [
+      "Each group presents its success story in three minutes. Teacher closes: which country examples (pp. 27–30) feel most relevant to your own national context?"
+     ]
+    ]
+   ],
+   "refl": [
+    "Which EU policy framework feels most relevant to my daily training?",
+    "Which success story surprised me most?",
+    "Does my school already connect to one of these frameworks?",
+    "If I could introduce one change, what would it be and why?"
+   ],
+   "notes": [
+    [
+     "Step a: keep it short",
+     "Do not explain the four frameworks in detail. Give the one-line summary of each and point learners to the links on the Placemat, so they consult the source while they work. The matching game builds the vocabulary; the explaining comes afterwards, from them."
+    ],
+    [
+     "Step b: the matching game",
+     "Treat it as a warm-up. If time is running short here, cut it rather than the success story analysis in step d, which is where learners produce something for their own school."
+    ],
+    [
+     "Step c: validation",
+     "Reveal the framework for each card and clarify the ones that fit two. Groups correct their Placemat before moving on, so they apply the right reading to the success stories."
+    ],
+    [
+     "Step d: success story analysis",
+     "Groups tend to answer “what made it work” with a description of what the school did. Push for the factor: was it funding, leadership, a partnership, or a legal requirement?"
+    ],
+    [
+     "Step e: closing",
+     "The question that lands best: does our school already do something that connects to one of these frameworks, even if nobody calls it sustainability policy? Most centres do, and recognising it changes how learners see the policies."
+    ]
+   ]
+  }
+ ],
+ "TIPS": {
+  "intro": [
+   "Start from something learners already know: ask them to name one sustainable and one unsustainable practice they have seen in a kitchen.",
+   "Then introduce sustainability through the three pillars (Handbook pp. 7–8).",
+   "Show how everyday decisions connect to environmental, economic and social impacts."
+  ],
+  "run": [
+   "Each activity fits within a single lesson. Run them on their own or in sequence.",
+   "All three run in a classroom, with no kitchen equipment needed.",
+   "Allow group discussion and peer comparison throughout.",
+   "Reference the Handbook regularly, and encourage learners to find the relevant sections themselves."
+  ]
+ }
+}
