@@ -1,0 +1,21 @@
+/* Toolkit page: introductory module (collapsible) and learner / teacher parts, in the page's existing style */
+.intro-mod{background:var(--paper);border:1px solid var(--line);border-radius:18px;margin:0 0 28px}
+.intro-mod>summary{cursor:pointer;list-style:none;padding:18px 22px;display:grid;gap:2px}
+.intro-mod>summary::-webkit-details-marker{display:none}
+.intro-mod>summary b{font-family:Fraunces,serif;font-size:1.25rem;color:var(--green)}
+.intro-mod>summary b::after{content:" +";color:var(--muted)}
+.intro-mod[open]>summary b::after{content:" −"}
+.intro-mod .lo-grid{padding:0 22px 22px}
+.lo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.lo-m{border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.lo-m h4{font-family:Fraunces,serif;font-size:1.05rem;color:var(--green);margin-bottom:8px}
+.lo-m table{width:100%;border-collapse:collapse;font-size:.88rem;table-layout:fixed}
+.lo-m th{text-align:left;font-size:.76rem;color:var(--muted);padding:4px 10px 6px 0}
+.lo-m td{vertical-align:top;padding:8px 10px 8px 0;border-top:1px solid var(--line)}
+.lo-m td a{display:block;font-size:.8rem;width:max-content}
+.parts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 26px}
+.part-c{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px;display:grid;gap:4px;align-content:start}
+.part-c b{font-family:Fraunces,serif;font-size:1.15rem;color:var(--green)}
+.part-c span{font-size:.9rem;color:var(--muted);margin-bottom:4px}
+.part-c a{font-weight:600;font-size:.92rem}
+@media (max-width:800px){.lo-grid,.parts{grid-template-columns:1fr}}
