@@ -19,5 +19,3 @@ body[data-part=learner] .mc .as-steps,body[data-part=learner] .mc .as-tips,body[
 body[data-part=teacher] .mc a[href*="#learner-"]{display:none}
 @media (max-width:800px){.lo-grid{grid-template-columns:1fr}}
 @media (max-width:560px){.part button{padding:14px}.part button span{display:none}.lo-m{padding:16px}}
-.mc-q .mc-q2{margin-top:18px}
-.mc-q .mc-task{font-size:1.02rem;line-height:1.45}
