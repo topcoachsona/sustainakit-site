@@ -336,7 +336,7 @@ declare
   uid uuid := auth.uid();
   vis text; prof public.profiles;
 begin
-  if p_event not in ('download', 'video_play', 'activity_start', 'activity_complete', 'lesson_run', 'test_start') then
+  if p_event not in ('visit', 'download', 'video_play', 'activity_start', 'activity_complete', 'lesson_run', 'test_start') then
     return;
   end if;
   p_activity := left(coalesce(p_activity, ''), 120);
@@ -345,8 +345,12 @@ begin
   if p_module is null or p_module not between 0 and 4 then p_module := 0; end if;
   vis := case when uid is not null then 'u:' || left(md5(uid::text), 16)
               else private.visitor_hash() end;
+  -- visits: a whole class can share one address and browser, so each one counts, up to a very high number per day
+  if p_event = 'visit' then
+    if (select count(*) from public.events where visitor = vis and event = 'visit'
+        and created_at > now() - interval '1 day') >= 300 then return; end if;
   -- the same visitor doing the same thing within 30 minutes is counted once
-  if exists (select 1 from public.events where visitor = vis and event = p_event and activity = p_activity
+  elsif exists (select 1 from public.events where visitor = vis and event = p_event and activity = p_activity
              and created_at > now() - interval '30 minutes') then
     return;
   end if;
@@ -431,7 +435,8 @@ begin
                count(distinct visitor) visitors
           from e group by event, activity) x),
     'daily', (select coalesce(jsonb_agg(x order by x.day), '[]'::jsonb) from (
-        select created_at::date as day, count(*) filter (where event = 'download') downloads,
+        select created_at::date as day, count(*) filter (where event = 'visit') visits,
+               count(*) filter (where event = 'download') downloads,
                count(*) filter (where event in ('activity_start', 'activity_complete', 'lesson_run')) activities,
                count(*) filter (where event = 'test_complete') tests,
                count(distinct visitor) visitors

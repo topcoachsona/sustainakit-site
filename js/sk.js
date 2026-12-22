@@ -82,6 +82,20 @@
       }).catch(function () {});
     } catch (e) {}
   };
+  /* One visit = arriving on the site from elsewhere (another site, a link, a bookmark). Moving between our pages, reloading
+     and going back do not count. Nothing is stored in the browser. Preview copies, partners and robots are left out. */
+  function visit() {
+    var host = location.hostname, nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {}, from = '';
+    var page = location.pathname.split('/').pop() || 'index.html';
+    try { from = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+    var bare = function (h) { return h.replace(/^www\./, ''); };
+    if (/^(localhost|127\.0\.0\.1)$|\.vercel\.app$/.test(host) || SK.staff || /^(admin|account)\.html$/.test(page)) return;
+    if (navigator.webdriver || /bot|crawl|spider|preview|lighthouse|headless/i.test(navigator.userAgent)) return;
+    if (nav.type === 'reload' || nav.type === 'back_forward' || (from && bare(from) === bare(host))) return;
+    SK.track('visit', page, 0);
+  }
+  SK.ready.then(visit);
+
   function moduleOf(el) {
     var m = el.closest && el.closest('[id^="module-"]');
     return m ? +m.id.replace('module-', '') || 0 : 0;

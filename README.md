@@ -9,7 +9,7 @@ This is the whole SustainaKit website, with the same design and pages as the pro
 | Tests scored **on the server** (the answer key never reaches the browser). The score is saved anonymously for the statistics. A score ≥ 70 % gives a printable certificate with a completion code, available right after the test | `quiz.js`, `supabase/schema.sql` |
 | Partner accounts, and accounts created before the tests were opened: earlier results, profile, password change, account deletion (GDPR) | `account.html` |
 | Learner / Teacher modes in interactive Module 1. Activities count as "opened" and "completed" | `interactive.js` |
-| Tracking of downloads, video plays, activities and test starts, **anonymous and logged-in separately**. No cookies and no stored IP addresses | `js/sk.js` |
+| Tracking of visits, downloads, video plays, activities and test starts, **anonymous and logged-in separately**. No cookies and no stored IP addresses | `js/sk.js` |
 | 5 languages (EN, SK, ES, IT, EL): language switch in the menu, translated interface, and Toolkit texts per language edited by partners | `i18n/*.json`, `admin.html` |
 | Partner area: statistics with filters (period, language, country, role), CSV export, print to PDF | `admin.html` |
 | Partner roles: **project manager** (everything, all languages) and **language editor** (edits one language) | `admin.html` → Staff |
@@ -104,6 +104,7 @@ The GitHub website accepts files up to 25 MB. `module-3.mp4` (about 30 MB) needs
 * registered accounts (learners and teachers), by country and language. Without public registration these numbers no longer grow;
 * per module: test starts, attempts, attempts without an account, passed attempts, average score;
 * downloads, video plays, activities opened and completed, and lessons run in teacher mode, each split into **anonymous** and **logged in**;
+* website visits against the target of 2,000 (arrivals from elsewhere; moving between pages, reloads, robots and logged-in partners do not count);
 * a day-by-day table.
 
 Use **Participants / Test results / Usage events (CSV)** for Excel, and **Print / PDF** for a PDF of the report.
@@ -112,7 +113,7 @@ Use **Participants / Test results / Usage events (CSV)** for Excel, and **Print 
 
 * A test taken without an account stores only the module, language, score and time, not the person or the answers.
 * Accounts store e-mail, role, country, optional school, language, consent time and test results.
-* Usage tracking stores no IP addresses and sets no cookies. A visitor is identified by a hash of IP, browser and date that changes every day, and the same action within 30 minutes is counted once.
+* Usage tracking stores no IP addresses and sets no cookies. A visitor is identified by a hash of IP, browser and date that changes every day, and the same action within 30 minutes is counted once. Visits are recognised from the referring page, so nothing is stored in the browser.
 * People with an account can delete it and all their results themselves (My account → Delete my account).
 * Login keeps a session in the browser's local storage. Unticking "Keep me logged in" keeps it only until the browser is closed. Mention this in the cookie and privacy policy.
 
@@ -137,6 +138,6 @@ js/vendor/supabase.js                     Supabase client library (v2.120.1)
 i18n/*.json                               interface translations
 data/activities-1-en.json                 English activity texts (starting point for translations)
 supabase/schema.sql, supabase/seed.sql    database, security rules, functions, English tests
-supabase/open-tests.sql                   one-time update of an older database: tests without an account
+supabase/open-tests.sql                   one-time update of an older database: tests without an account, visits
 vercel.json                               security headers and caching
 ```
