@@ -5,7 +5,8 @@
   if (!box) return;
   var SK = window.SK, esc = SK.esc, me = null, last = null;
   var TARGET = { learner: 70, teacher: 70 };
-  var EVT = { download: 'Downloads', video_play: 'Video plays', activity_start: 'Activities opened', activity_complete: 'Activities completed', lesson_run: 'Lessons run (teacher mode)', test_start: 'Tests started', test_complete: 'Tests completed' };
+  var VISITS = 2000;
+  var EVT = { visit: 'Visits (first page)', download: 'Downloads', video_play: 'Video plays', activity_start: 'Activities opened', activity_complete: 'Activities completed', lesson_run: 'Lessons run (teacher mode)', test_start: 'Tests started', test_complete: 'Tests completed' };
 
   SK.ready.then(function () {
     if (!SK.db) { box.innerHTML = '<p class="skt-msg skt-msg-err">Fill in js/config.js first (see README).</p>'; return; }
@@ -60,7 +61,7 @@
   function meter(label, n, target) {
     var p = Math.min(100, Math.round(n / target * 100));
     return '<div class="ad-meter"><div class="ad-meter-h"><span>' + esc(label) + '</span><b>' + n + ' / ' + target + '</b></div>' +
-      '<div class="ad-bar" role="img" aria-label="' + esc(label + ': ' + n + ' of ' + target) + '"><i style="width:' + p + '%"></i></div><small>' + p + '% of the project target</small></div>';
+      '<div class="ad-bar" role="img" aria-label="' + esc(label + ': ' + n + ' of ' + target) + '"><i style="width:' + p + '%"></i></div><small>' + p + '% of the target</small></div>';
   }
   function stats() {
     var out = document.getElementById('ad-stats');
@@ -70,19 +71,21 @@
       var s = last = r.data, p = s.participants;
       var evRows = s.events.filter(function (e) { return e.event !== 'test_complete'; });
       var sum = function (ev, k) { return s.events.filter(function (e) { return e.event === ev; }).reduce(function (a, e) { return a + e[k]; }, 0); };
-      var html = '<h3>Participants</h3><div class="ad-tiles">' +
+      var html = '<h3>Website visits</h3><div class="ad-meters">' + meter('Visits', sum('visit', 'total'), VISITS) + '</div>' +
+        '<p class="ad-note">A visit is counted when someone arrives on the site from elsewhere. Moving between pages and reloading do not count. Counting has no data from before it was switched on.</p>' +
+        '<h3>Participants</h3><div class="ad-tiles">' +
         tile('Registered', p.total, p.confirmed + ' confirmed e-mail') + tile('Learners', p.learners, p.active_learners + ' took a test') + tile('Teachers', p.teachers, p.active_teachers + ' took a test') +
         tile('Downloads', sum('download', 'total'), sum('download', 'anonymous') + ' anonymous · ' + sum('download', 'logged_in') + ' logged in') +
         tile('Tests completed', sum('test_complete', 'total'), 'all modules, all attempts') + '</div>' +
         '<div class="ad-meters">' + meter('Learners registered', p.learners, TARGET.learner) + meter('Teachers registered', p.teachers, TARGET.teacher) + '</div>' +
         '<div class="ad-cols"><div><h4>By country</h4>' + kv(p.by_country, 'Country') + '</div><div><h4>By language</h4>' + kv(p.by_lang, 'Language') + '</div></div>' +
-        '<h3>Self-assessment tests</h3><div class="sk-scroll"><table class="skt-table"><thead><tr><th>Module</th><th>Started</th><th>Attempts</th><th>Participants</th><th>Learners</th><th>Teachers</th><th>Passed (≥ pass mark)</th><th>Average score</th></tr></thead><tbody>' +
-        s.tests.map(function (t) { return '<tr><td>Module ' + t.module + '</td><td>' + t.starts + '</td><td>' + t.attempts + '</td><td>' + t.participants + '</td><td>' + t.learners + '</td><td>' + t.teachers + '</td><td>' + t.passed + '</td><td>' + (t.avg_pct == null ? '–' : t.avg_pct + '%') + '</td></tr>'; }).join('') + '</tbody></table></div>' +
+        '<h3>Self-assessment tests</h3><div class="sk-scroll"><table class="skt-table"><thead><tr><th>Module</th><th>Started</th><th>Attempts</th><th>Without an account</th><th>Passed (≥ pass mark)</th><th>Average score</th></tr></thead><tbody>' +
+        s.tests.map(function (t) { return '<tr><td>Module ' + t.module + '</td><td>' + t.starts + '</td><td>' + t.attempts + '</td><td>' + t.anonymous + '</td><td>' + t.passed + '</td><td>' + (t.avg_pct == null ? '–' : t.avg_pct + '%') + '</td></tr>'; }).join('') + '</tbody></table></div>' +
         '<h3>Downloads, videos and activities</h3>' + (evRows.length ? '<div class="sk-scroll"><table class="skt-table"><thead><tr><th>What</th><th>Item</th><th>Module</th><th>Total</th><th>Anonymous</th><th>Logged in</th><th>Unique visitors</th></tr></thead><tbody>' +
         evRows.map(function (e) { return '<tr><td>' + esc(EVT[e.event] || e.event) + '</td><td>' + esc(e.activity) + '</td><td>' + (e.module || '–') + '</td><td>' + e.total + '</td><td>' + e.anonymous + '</td><td>' + e.logged_in + '</td><td>' + e.visitors + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<p>No usage recorded in this period.</p>') +
-        '<h3>By day</h3>' + (s.daily.length ? '<div class="sk-scroll"><table class="skt-table"><thead><tr><th>Day</th><th>Downloads</th><th>Activity events</th><th>Tests completed</th><th>Unique visitors</th></tr></thead><tbody>' +
-        s.daily.slice().reverse().map(function (d) { return '<tr><td>' + esc(d.day) + '</td><td>' + d.downloads + '</td><td>' + d.activities + '</td><td>' + d.tests + '</td><td>' + d.visitors + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<p>–</p>') +
-        '<p class="ad-note">A visit is counted once per visitor, item and 30 minutes. Visitors are counted with a daily anonymous code (no cookies, no IP addresses stored), so “unique visitors” is per day.</p>';
+        '<h3>By day</h3>' + (s.daily.length ? '<div class="sk-scroll"><table class="skt-table"><thead><tr><th>Day</th><th>Visits</th><th>Downloads</th><th>Activity events</th><th>Tests completed</th><th>Unique visitors</th></tr></thead><tbody>' +
+        s.daily.slice().reverse().map(function (d) { return '<tr><td>' + esc(d.day) + '</td><td>' + (d.visits || 0) + '</td><td>' + d.downloads + '</td><td>' + d.activities + '</td><td>' + d.tests + '</td><td>' + d.visitors + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<p>–</p>') +
+        '<p class="ad-note">Downloads, videos and activities are counted once per visitor, item and 30 minutes. Visitors are counted with a daily anonymous code (no cookies, no IP addresses stored), so “unique visitors” is per day.</p>';
       out.innerHTML = html;
     });
   }
@@ -192,7 +195,7 @@
   /* ---------- staff (managers) ---------- */
   function staff() {
     var el = document.getElementById('tab-staff');
-    el.innerHTML = '<p>Partners first register on the site (Log in → Create a free account), then a project manager gives them a role here.</p><div id="ad-st">…</div>' +
+    el.innerHTML = '<p>There is no public registration. First invite the partner in Supabase (Authentication → Users → Add user → Send invitation), then give their e-mail a role here.</p><div id="ad-st">…</div>' +
       '<form class="ad-filters" id="ad-sf"><label>E-mail<input type="email" name="email" required></label><label>Role<select name="role"><option value="editor">Language editor</option><option value="manager">Project manager</option><option value="">Remove access</option></select></label>' +
       '<label>Language (editors)<select name="lang"><option value="">–</option>' + Object.keys(SK.langs).map(function (k) { return '<option value="' + k + '">' + k.toUpperCase() + '</option>'; }).join('') + '</select></label>' +
       '<button class="btn btn-primary" type="submit">Save</button><span id="ad-sm"></span></form>';
