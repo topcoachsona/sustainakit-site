@@ -1,7 +1,9 @@
 /* SustainaKit flipbook: page-turning reader for the Toolkit and the Handbook.
    Markup: <div class="fb" data-title="..." data-pages="103" data-img="docs/toolkit-pages/p-{n}.jpg"
-           data-links="docs/toolkit-pages/links.json" data-pdf="docs/X.pdf" data-toc='[{"t":"Intro","p":4}]'></div>
+           data-links="docs/toolkit-pages/links.json" data-text="docs/toolkit-pages/text.json" data-pdf="docs/X.pdf" data-toc='[{"t":"Intro","p":4}]'></div>
    With data-img the pages are pre-rendered images; without it the PDF is drawn in the browser with pdf.js.
+   data-text is the text of the pages for screen readers: {"5": "plain text"} or {"5": [["h4","Heading"],["p","..."],["li","..."],
+   ["img","description of a picture"],["table",[["cell","cell"],...],1]]}; the 1 means that the first row is a header.
    Open a page from anywhere on the site with a link to #page-N. */
 (function () {
   'use strict';
@@ -33,9 +35,10 @@
     '<div class="fb-toc scroll" role="toolbar" aria-label="Sections">' +
       toc.map(function (x) { return '<button type="button" data-p="' + (x.p | 0) + '">' + esc(x.t) + ' <i>p. ' + (x.p | 0) + '</i></button>'; }).join('') +
     '</div>' +
+    '<p class="fb-status sr-only" role="status" lang="en"></p>' +
     '<div class="fb-stage">' +
       '<button type="button" class="fb-nav fb-prev" aria-label="Previous page"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>' +
-      '<div class="fb-book" aria-live="polite"><div class="fb-slot fb-l"></div><div class="fb-slot fb-r"></div><div class="fb-spine"></div></div>' +
+      '<div class="fb-book" lang="en"><div class="fb-slot fb-l"></div><div class="fb-slot fb-r"></div><div class="fb-spine"></div></div>' +
       '<button type="button" class="fb-nav fb-next" aria-label="Next page"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>' +
       '<div class="fb-load" hidden><span></span></div>' +
     '</div>' +
@@ -154,8 +157,24 @@
     if (!n || !pageText[n]) return;
     var d = document.createElement('div');
     d.className = 'fb-text sr-only';
-    d.textContent = pageText[n];
+    d.innerHTML = '<h3>Page ' + n + '</h3>' + textHtml(pageText[n]);
     el.appendChild(d);
+  }
+  function textHtml(t) {
+    if (typeof t === 'string') return '<p>' + esc(t) + '</p>';
+    var out = '', list = false;
+    t.forEach(function (b) {
+      var k = b[0];
+      if (list !== (k === 'li')) { list = !list; out += list ? '<ul>' : '</ul>'; }
+      if (k === 'table') {
+        out += '<table>' + b[1].map(function (row, i) {
+          var c = b[2] && !i ? 'th' : 'td';
+          return '<tr>' + row.map(function (x) { return '<' + c + '>' + esc(x) + '</' + c + '>'; }).join('') + '</tr>';
+        }).join('') + '</table>';
+      } else if (k === 'img') out += '<div role="img" aria-label="' + esc(b[1]) + '"></div>';
+      else if (/^(h[4-6]|p|li)$/.test(k)) out += '<' + k + '>' + esc(b[1]) + '</' + k + '>';
+    });
+    return out + (list ? '</ul>' : '');
   }
 
   /* ---------- drawing ---------- */
@@ -185,7 +204,7 @@
       var a = document.createElement('a');
       a.className = 'fb-a';
       a.style.cssText = 'left:' + k.r[0] + '%;top:' + k.r[1] + '%;width:' + k.r[2] + '%;height:' + k.r[3] + '%';
-      if (k.url) { a.href = k.url; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', 'Open link'); }
+      if (k.url) { a.href = k.url; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', 'Open ' + k.url.replace(/^https?:\/\/(www\.)?/, '').split(/[/?#]/)[0] + ' in a new window'); }
       else { a.href = '#page-' + k.page; a.setAttribute('aria-label', 'Go to page ' + k.page); }
       el.appendChild(a);
     });
@@ -213,8 +232,13 @@
     preload();
   }
 
+  var said = '';
   function status() {
     var v = view(cur), a = first(v), b = last(v);
+    // announce only the page numbers; the text itself is read from the page, under the heading "Page N"
+    var say = (b !== a ? 'Pages ' + a + ' and ' + b : 'Page ' + a) + ' of ' + total;
+    if (said && say !== said) $('.fb-status').textContent = say;
+    said = say;
     inp.value = a;
     range.value = a;
     of.textContent = (b !== a ? ' – ' + b : '') + ' of ' + (total || '…');
@@ -238,6 +262,7 @@
   function leaf(front, back, side) {
     var lf = document.createElement('div');
     lf.className = 'fb-leaf fb-leaf-' + side;
+    lf.setAttribute('aria-hidden', 'true');
     lf.innerHTML = '<div class="fb-face fb-front"></div><div class="fb-face fb-backface"></div><div class="fb-shade"></div>';
     book.appendChild(lf);
     return Promise.all([fill(lf.children[0], front), fill(lf.children[1], back)]).then(function () { return lf; });
