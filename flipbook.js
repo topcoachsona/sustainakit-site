@@ -143,21 +143,6 @@
     fetch(ds.links).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { linkMap = j || {}; paintLinks(L); paintLinks(R); }).catch(function () {});
   }
 
-  /* ---------- page text for screen readers ---------- */
-  var pageText = {};
-  if (ds.text) {
-    fetch(ds.text).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { pageText = j || {}; paintText(L); paintText(R); }).catch(function () {});
-  }
-  function paintText(el) {
-    var n = +el.dataset.p, old = el.querySelector('.fb-text');
-    if (old) old.remove();
-    if (!n || !pageText[n]) return;
-    var d = document.createElement('div');
-    d.className = 'fb-text sr-only';
-    d.textContent = pageText[n];
-    el.appendChild(d);
-  }
-
   /* ---------- drawing ---------- */
   function fill(el, n) {
     el.dataset.p = n || '';
@@ -169,7 +154,6 @@
     img.decoding = 'async';
     img.draggable = false;
     el.appendChild(img);
-    paintText(el);
     return src(n).then(function (u) {
       if (+el.dataset.p !== n) return;
       img.src = u;
