@@ -22,7 +22,7 @@
     }
   ],
   "outputDirectory": "maintenance",
-  "buildCommand": "",
+  "buildCommand": "echo maintenance",
   "rewrites": [
     {
       "source": "/(.*)",
