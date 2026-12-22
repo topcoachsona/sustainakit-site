@@ -76,8 +76,8 @@
         tile('Tests completed', sum('test_complete', 'total'), 'all modules, all attempts') + '</div>' +
         '<div class="ad-meters">' + meter('Learners registered', p.learners, TARGET.learner) + meter('Teachers registered', p.teachers, TARGET.teacher) + '</div>' +
         '<div class="ad-cols"><div><h4>By country</h4>' + kv(p.by_country, 'Country') + '</div><div><h4>By language</h4>' + kv(p.by_lang, 'Language') + '</div></div>' +
-        '<h3>Self-assessment tests</h3><div class="sk-scroll"><table class="skt-table"><thead><tr><th>Module</th><th>Started</th><th>Attempts</th><th>Participants</th><th>Learners</th><th>Teachers</th><th>Passed (≥ pass mark)</th><th>Average score</th></tr></thead><tbody>' +
-        s.tests.map(function (t) { return '<tr><td>Module ' + t.module + '</td><td>' + t.starts + '</td><td>' + t.attempts + '</td><td>' + t.participants + '</td><td>' + t.learners + '</td><td>' + t.teachers + '</td><td>' + t.passed + '</td><td>' + (t.avg_pct == null ? '–' : t.avg_pct + '%') + '</td></tr>'; }).join('') + '</tbody></table></div>' +
+        '<h3>Self-assessment tests</h3><div class="sk-scroll"><table class="skt-table"><thead><tr><th>Module</th><th>Started</th><th>Attempts</th><th>Without an account</th><th>Passed (≥ pass mark)</th><th>Average score</th></tr></thead><tbody>' +
+        s.tests.map(function (t) { return '<tr><td>Module ' + t.module + '</td><td>' + t.starts + '</td><td>' + t.attempts + '</td><td>' + t.anonymous + '</td><td>' + t.passed + '</td><td>' + (t.avg_pct == null ? '–' : t.avg_pct + '%') + '</td></tr>'; }).join('') + '</tbody></table></div>' +
         '<h3>Downloads, videos and activities</h3>' + (evRows.length ? '<div class="sk-scroll"><table class="skt-table"><thead><tr><th>What</th><th>Item</th><th>Module</th><th>Total</th><th>Anonymous</th><th>Logged in</th><th>Unique visitors</th></tr></thead><tbody>' +
         evRows.map(function (e) { return '<tr><td>' + esc(EVT[e.event] || e.event) + '</td><td>' + esc(e.activity) + '</td><td>' + (e.module || '–') + '</td><td>' + e.total + '</td><td>' + e.anonymous + '</td><td>' + e.logged_in + '</td><td>' + e.visitors + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<p>No usage recorded in this period.</p>') +
         '<h3>By day</h3>' + (s.daily.length ? '<div class="sk-scroll"><table class="skt-table"><thead><tr><th>Day</th><th>Downloads</th><th>Activity events</th><th>Tests completed</th><th>Unique visitors</th></tr></thead><tbody>' +
@@ -192,7 +192,7 @@
   /* ---------- staff (managers) ---------- */
   function staff() {
     var el = document.getElementById('tab-staff');
-    el.innerHTML = '<p>Partners first register on the site (Log in → Create a free account), then a project manager gives them a role here.</p><div id="ad-st">…</div>' +
+    el.innerHTML = '<p>There is no public registration. First invite the partner in Supabase (Authentication → Users → Add user → Send invitation), then give their e-mail a role here.</p><div id="ad-st">…</div>' +
       '<form class="ad-filters" id="ad-sf"><label>E-mail<input type="email" name="email" required></label><label>Role<select name="role"><option value="editor">Language editor</option><option value="manager">Project manager</option><option value="">Remove access</option></select></label>' +
       '<label>Language (editors)<select name="lang"><option value="">–</option>' + Object.keys(SK.langs).map(function (k) { return '<option value="' + k + '">' + k.toUpperCase() + '</option>'; }).join('') + '</select></label>' +
       '<button class="btn btn-primary" type="submit">Save</button><span id="ad-sm"></span></form>';

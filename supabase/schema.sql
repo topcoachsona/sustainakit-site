@@ -62,7 +62,7 @@ create table if not exists public.modules (
 create table if not exists public.results (
   id          bigint generated always as identity primary key,
   created_at  timestamptz not null default now(),
-  user_id     uuid not null references auth.users (id) on delete cascade,
+  user_id     uuid references auth.users (id) on delete cascade,   -- null = test taken without an account
   module      int not null,
   lang        text not null,
   score       numeric(5,1) not null,
@@ -73,6 +73,7 @@ create table if not exists public.results (
   country     text,
   answers     jsonb
 );
+alter table public.results alter column user_id drop not null;   -- databases created before the tests were opened to everyone
 create index if not exists results_user_idx on public.results (user_id, module);
 create index if not exists results_created_idx on public.results (created_at);
 
@@ -173,6 +174,15 @@ language sql stable security definer set search_path = '' as $$
   select 'SK-M' || m || '-' || upper(substr(encode(extensions.hmac(uid::text || '|' || m, private.setting('secret'), 'sha256'), 'hex'), 1, 6))
 $$;
 
+-- Anonymous visitor code: a hash of IP + browser + day. It changes daily and the IP address is not stored.
+create or replace function private.visitor_hash() returns text
+language sql stable security definer set search_path = '' as $$
+  select left(encode(extensions.digest(
+           split_part(coalesce(h->>'cf-connecting-ip', h->>'x-real-ip', h->>'x-forwarded-for', ''), ',', 1)
+           || '|' || coalesce(h->>'user-agent', '') || '|' || current_date || '|' || private.setting('secret'), 'sha256'), 'hex'), 24)
+  from (select nullif(current_setting('request.headers', true), '')::json as h) x
+$$;
+
 -- The quiz for a language, falling back to English.
 create or replace function private.quiz_row(m int, l text) returns public.modules
 language sql stable security definer set search_path = '' as $$
@@ -201,7 +211,8 @@ begin
     'questions', qs);
 end $$;
 
--- Score a test on the server and save the result to the participant's account.
+-- Score a test on the server. Open to everyone: without an account the result is saved anonymously (score only,
+-- no answers), for the statistics. Existing accounts still get the result saved to the account.
 -- One point per question; partial credit for categorising / ordering / matching; card tasks are not scored.
 create or replace function public.submit_test(p_module int, p_lang text, p_answers jsonb) returns jsonb
 language plpgsql volatile security definer set search_path = '' as $$
@@ -215,10 +226,8 @@ declare
   cnt int; good int; per jsonb; wrong jsonb; labels jsonb; names jsonb; nm jsonb; s text;
   score numeric; pct int; passed boolean; saved boolean := false; attempt int := 0;
   prof public.profiles; pass int := private.setting('pass_pct')::int;
+  vis text; code text;
 begin
-  if uid is null then
-    raise exception 'Please log in to take the test.' using errcode = '28000';
-  end if;
   r := private.quiz_row(p_module, p_lang);
   if r.module is null then raise exception 'Test not found' using errcode = 'P0002'; end if;
   if jsonb_typeof(p_answers) is distinct from 'array' then p_answers := '[]'::jsonb; end if;
@@ -278,7 +287,22 @@ begin
   pct    := case when n > 0 then round(ok / n * 100)::int else 0 end;
   passed := n > 0 and ok / n * 100 >= pass;
 
-  if missing = 0 then
+  if uid is null then
+    vis := private.visitor_hash();
+    code := 'SK-M' || p_module || '-' || upper(encode(extensions.gen_random_bytes(3), 'hex'));
+    -- a whole class can share one address and browser, so only a very high number per day is not counted
+    if missing = 0 and (select count(*) from public.events where visitor = vis and event = 'test_complete'
+                        and created_at > now() - interval '1 day') < 300 then
+      insert into public.results (user_id, module, lang, score, max_score, pct, passed)
+      values (null, p_module, r.lang, score, n, pct, passed);
+      insert into public.events (event, activity, module, lang, page, visitor)
+      values ('test_complete', 'm' || p_module || '-test', p_module, r.lang, '', vis);
+    end if;
+  else
+    code := private.completion_code(uid, p_module);
+  end if;
+
+  if uid is not null and missing = 0 then
     select * into prof from public.profiles where id = uid;
     insert into public.results (user_id, module, lang, score, max_score, pct, passed, prole, country, answers)
     values (uid, p_module, r.lang, score, n, pct, passed, prof.role, prof.country, p_answers);
@@ -291,7 +315,7 @@ begin
   return jsonb_build_object(
     'score', score, 'max', n, 'pct', pct, 'missing', missing, 'passed', passed, 'pass', pass,
     'saved', saved, 'attempt', attempt, 'items', items,
-    'code', private.completion_code(uid, p_module));
+    'code', code);
 end $$;
 
 -- My results with completion codes (for the account page and certificates).
@@ -309,9 +333,6 @@ create or replace function public.track_event(p_event text, p_activity text defa
                                               p_lang text default 'en', p_page text default '') returns void
 language plpgsql volatile security definer set search_path = '' as $$
 declare
-  h json := nullif(current_setting('request.headers', true), '')::json;
-  ip text := split_part(coalesce(h->>'cf-connecting-ip', h->>'x-real-ip', h->>'x-forwarded-for', ''), ',', 1);
-  ua text := coalesce(h->>'user-agent', '');
   uid uuid := auth.uid();
   vis text; prof public.profiles;
 begin
@@ -323,7 +344,7 @@ begin
   if p_lang not in ('en', 'sk', 'es', 'it', 'el') then p_lang := 'en'; end if;
   if p_module is null or p_module not between 0 and 4 then p_module := 0; end if;
   vis := case when uid is not null then 'u:' || left(md5(uid::text), 16)
-              else left(encode(extensions.digest(ip || '|' || ua || '|' || current_date || '|' || private.setting('secret'), 'sha256'), 'hex'), 24) end;
+              else private.visitor_hash() end;
   -- the same visitor doing the same thing within 30 minutes is counted once
   if exists (select 1 from public.events where visitor = vis and event = p_event and activity = p_activity
              and created_at > now() - interval '30 minutes') then
@@ -398,10 +419,8 @@ begin
     'tests', (select coalesce(jsonb_agg(x order by x.module), '[]'::jsonb) from (
         select m.module,
                (select count(*) from r where r.module = m.module) attempts,
-               (select count(distinct user_id) from r where r.module = m.module) participants,
-               (select count(distinct user_id) from r where r.module = m.module and passed) passed,
-               (select count(distinct user_id) from r where r.module = m.module and prole = 'learner') learners,
-               (select count(distinct user_id) from r where r.module = m.module and prole = 'teacher') teachers,
+               (select count(*) from r where r.module = m.module and user_id is null) anonymous,
+               (select count(*) from r where r.module = m.module and passed) passed,
                (select round(avg(pct)) from r where r.module = m.module) avg_pct,
                (select count(*) from e where e.event = 'test_start' and e.module = m.module) starts
           from generate_series(1, 4) as m(module)) x),
@@ -530,7 +549,7 @@ revoke execute on all functions in schema private from public, anon, authenticat
 revoke execute on all functions in schema public from public;
 grant execute on function public.get_quiz(int, text)                         to anon, authenticated;
 grant execute on function public.track_event(text, text, int, text, text)    to anon, authenticated;
-grant execute on function public.submit_test(int, text, jsonb)               to authenticated;
+grant execute on function public.submit_test(int, text, jsonb)               to anon, authenticated;
 grant execute on function public.my_results()                                to authenticated;
 grant execute on function public.delete_my_account()                         to authenticated;
 grant execute on function public.admin_me()                                  to authenticated;
