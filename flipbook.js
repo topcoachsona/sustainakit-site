@@ -188,6 +188,7 @@
     img.decoding = 'async';
     img.draggable = false;
     el.appendChild(img);
+    paintText(el);
     return src(n).then(function (u) {
       if (+el.dataset.p !== n) return;
       img.src = u;
