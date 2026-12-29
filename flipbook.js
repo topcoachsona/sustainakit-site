@@ -49,7 +49,7 @@
         '<label class="fb-pg">Page <input class="fb-in" type="number" min="1" inputmode="numeric" value="1" aria-label="Page number"><span class="fb-of"> / ' + (total || '…') + '</span></label>' +
         '<button type="button" class="fb-btn fb-last" aria-label="Last page">»</button>' +
         '<span class="fb-sp"></span>' +
-        (imgPattern ? '<a class="fb-btn fb-zoom" target="_blank" rel="noopener" aria-label="Open this page full size">Zoom</a>' : '') +
+        (imgPattern ? '<a class="fb-btn fb-zoom" target="_blank" rel="noopener" aria-label="Zoom: open this page full size">Zoom</a>' : '') +
         '<button type="button" class="fb-btn fb-full" aria-label="Full screen">Full screen</button>' +
         (pdfUrl ? '<a class="fb-btn fb-dl" href="' + esc(pdfUrl) + '" target="_blank" rel="noopener">PDF ↓</a>' : '') +
       '</div>' +

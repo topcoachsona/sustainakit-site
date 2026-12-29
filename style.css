@@ -121,7 +121,7 @@
   /* FOOTER */
   footer{padding:48px 0 32px;font-size:.9rem;color:var(--muted)}
   .foot-top{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid var(--line)}
-  footer h4{font-family:Inter,sans-serif;font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--ink);margin-bottom:14px}
+  footer h2{line-height:inherit;font-weight:700;font-family:Inter,sans-serif;font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--ink);margin-bottom:14px}
   footer ul{list-style:none}
   footer li{margin-bottom:8px}
   footer a{text-decoration:none}
@@ -177,7 +177,7 @@
 .prose img{border-radius:var(--radius);margin:1.6em 0}
 .two-col{display:grid;grid-template-columns:1.4fr .8fr;gap:64px;align-items:start}
 .aside{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:28px;position:sticky;top:96px}
-.aside h3{font-size:1.2rem;margin-bottom:12px}
+.aside :is(h2,h3){font-size:1.2rem;margin-bottom:12px}
 .aside p{font-size:.95rem;color:var(--muted);margin-bottom:16px}
 .aside ul{list-style:none;font-size:.95rem}
 .aside li{padding:8px 0;border-bottom:1px solid var(--line)}
@@ -473,7 +473,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #66BB6A;outline-offset:2p
 @media (max-width:640px){.ix-tabs{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.ix-tabs a{flex:0 0 auto;scroll-snap-align:start;padding:10px 14px;font-size:.9rem}}
 .tk-video{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:20px}
 .tk-video video{width:100%;aspect-ratio:16/9;border-radius:12px;background:#1f2a22;display:block}
-.tk-video h3{font-size:1.5rem;margin:10px 0 8px}.tk-video p{font-size:.95rem;color:var(--muted)}
+.tk-video :is(h2,h3){font-size:1.5rem;margin:10px 0 8px}.tk-video p{font-size:.95rem;color:var(--muted)}
 @media (max-width:860px){.tk-video{grid-template-columns:1fr}}
 .hb-tk{margin-top:16px;font-size:.92rem}.hb-tk a{color:var(--green);font-weight:600}
 .tk-tests{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
