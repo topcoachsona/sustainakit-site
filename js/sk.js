@@ -82,6 +82,20 @@
       }).catch(function () {});
     } catch (e) {}
   };
+  /* One visit = arriving on the site from elsewhere (another site, a link, a bookmark). Moving between our pages, reloading
+     and going back do not count. Nothing is stored in the browser. Preview copies, partners and robots are left out. */
+  function visit() {
+    var host = location.hostname, nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {}, from = '';
+    var page = location.pathname.split('/').pop() || 'index.html';
+    try { from = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+    var bare = function (h) { return h.replace(/^www\./, ''); };
+    if (/^(localhost|127\.0\.0\.1)$|\.vercel\.app$/.test(host) || SK.staff || /^(admin|account)\.html$/.test(page)) return;
+    if (navigator.webdriver || /bot|crawl|spider|preview|lighthouse|headless/i.test(navigator.userAgent)) return;
+    if (nav.type === 'reload' || nav.type === 'back_forward' || (from && bare(from) === bare(host))) return;
+    SK.track('visit', page, 0);
+  }
+  SK.ready.then(visit);
+
   function moduleOf(el) {
     var m = el.closest && el.closest('[id^="module-"]');
     return m ? +m.id.replace('module-', '') || 0 : 0;
@@ -115,15 +129,13 @@
     if (SK.user) {
       li.innerHTML = (SK.staff ? '<a href="admin.html" class="sk-admin' + (here === 'admin.html' ? ' active' : '') + '">' + SK.esc(SK.t('Admin')) + '</a>' : '') +
         '<a href="account.html" class="sk-acc' + (here === 'account.html' ? ' active' : '') + '"><span class="sk-ico" aria-hidden="true">●</span>' + SK.esc(SK.t('My account')) + '</a>';
-    } else {
-      li.innerHTML = '<a href="account.html" class="sk-acc' + (here === 'account.html' ? ' active' : '') + '">' + SK.esc(SK.t('Log in')) + '</a>';
     }
     var ll = document.createElement('li');
     ll.className = 'sk-lang-li';
     ll.innerHTML = '<label class="sk-lang"><span class="sr-only">' + SK.esc(SK.t('Language')) + '</span><select aria-label="' + SK.esc(SK.t('Language')) + '">' +
       Object.keys(LANGS).map(function (k) { return '<option value="' + k + '"' + (k === SK.lang ? ' selected' : '') + '>' + k.toUpperCase() + '</option>'; }).join('') + '</select></label>';
     ll.querySelector('select').addEventListener('change', function (e) { SK.setLang(e.target.value); });
-    menu.insertBefore(li, contact);
+    if (SK.user) menu.insertBefore(li, contact);   // visitors need no account; partners log in at admin.html
     menu.insertBefore(ll, contact);
   }
   SK.refreshHeader = function () {

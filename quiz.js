@@ -1,5 +1,5 @@
 /* SustainaKit self-assessment test. The questions come from Supabase without the answer key; answers are
-   checked on the server (submit_test), which also saves the result to the participant's account. */
+   checked on the server (submit_test). Open to everyone, no account needed. */
 (function () {
   var root = document.getElementById('quiz');
   if (!root) return;
@@ -18,7 +18,6 @@
       if (qz.lang === SK.lang && SK.lang !== 'en') localiseHero(qz);
       if (SK.lang !== 'en' && qz.lang !== SK.lang) root.insertAdjacentHTML('beforebegin', '<p class="skt-msg skt-msg-info sk-fallback">' + esc(T('This part is not yet available in your language. It is shown in English.')) + '</p>');
       data = qz.questions || [];
-      if (!SK.user) return gate();
       render();
     });
   });
@@ -36,17 +35,6 @@
     if (a && qz.about) a.innerHTML = qz.about;
     var back = document.querySelector('.article-nav a');
     if (back) back.textContent = '← ' + T('Back to Toolkit Module {0}', M);
-  }
-
-  /* Not logged in: the questions are shown only after logging in, so results can be saved. */
-  function gate() {
-    var next = encodeURIComponent(here);
-    root.innerHTML = '<div class="skt-gate"><span class="pill">' + esc(T('{0} questions', data.filter(function (q) { return q.type !== 'card'; }).length)) + '</span>' +
-      '<h2>' + esc(T('Log in to take the test')) + '</h2>' +
-      '<p>' + esc(T('Please log in or create a free account to take the test. This way your results from all four modules are saved together, on any device.')) + '</p>' +
-      '<div class="skt-gate-a"><a class="btn btn-primary" href="account.html?next=' + next + '">' + esc(T('Log in')) + '</a>' +
-      '<a class="btn btn-ghost" href="account.html?view=register&amp;next=' + next + '">' + esc(T('Create a free account')) + '</a></div>' +
-      '<p><small>' + esc(T('The materials, videos and activities stay free to use without an account.')) + '</small></p></div>';
   }
 
   function render() {
@@ -138,7 +126,7 @@
     var score = res.score + ' / ' + res.max + ' (' + res.pct + '%)';
     d.innerHTML = '<div class="qz-done-h"><span class="pill">' + esc(res.passed ? T('Test passed') : T('Test completed')) + '</span>' +
       '<h3>' + esc(res.saved ? T('Your result is saved to your account') : T('Test completed')) + '</h3>' +
-      '<p>' + esc(res.passed ? T('Well done! You can download your certificate now or later from your account.') : T('Score at least {0}% to get a certificate. You can take the test again at any time.', res.pass || SK.pass)) + '</p></div>' +
+      '<p>' + esc(res.passed ? (res.saved ? T('Well done! You can download your certificate now or later from your account.') : T('Well done! Download your certificate now. It is not kept after you leave this page.')) : T('Score at least {0}% to get a certificate. You can take the test again at any time.', res.pass || SK.pass)) + '</p></div>' +
       '<div class="qz-done-a">' + (res.passed ? '<button type="button" class="btn btn-primary sk-cert" data-module="' + M + '" data-title="' + esc(TITLE) + '" data-score="' + esc(score) + '" data-code="' + esc(res.code) + '">' + esc(T('Download certificate')) + '</button>' : '') +
       (res.saved ? '<a class="btn btn-ghost" href="account.html">' + esc(T('My results')) + '</a>' : '') +
       '<p class="qz-code">' + esc(T('Score')) + ' ' + esc(score) + (res.attempt ? ' · ' + esc(T('attempt {0}', res.attempt)) : '') + (res.code ? ' · ' + esc(T('Completion code')) + ' <b>' + esc(res.code) + '</b>' : '') + '</p></div>';

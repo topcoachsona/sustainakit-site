@@ -1,4 +1,4 @@
-/* SustainaKit – account page: log in, register (with e-mail confirmation), reset password,
+/* SustainaKit – account page for project partners and existing accounts (no public registration): log in, reset password,
    my modules and results, certificates, profile, password change and account deletion. */
 (function () {
   var box = document.getElementById('account');
@@ -10,7 +10,7 @@
   var next = (SK.param('next') || '').replace(/[^a-z0-9\-.#]/gi, '');      // only a page of this site
   var here = location.pathname.split('/').pop() || 'account.html';
   var base = location.origin + location.pathname.replace(/[^/]*$/, '');
-  var flash = null, recovering = /type=recovery/.test(SK.initialHash);
+  var flash = null, recovering = /type=(recovery|invite)/.test(SK.initialHash);
 
   function msg(text, kind) { return text ? '<p class="skt-msg skt-msg-' + (kind || 'info') + '" role="status">' + esc(text) + '</p>' : ''; }
   function heroTitle(t, p) {
@@ -45,7 +45,7 @@
     if (recovering && SK.user) return newPassword();
     if (!SK.user) {
       var v = SK.param('view');
-      return v === 'register' ? register() : v === 'reset' ? reset() : login();
+      return v === 'reset' ? reset() : login();
     }
     dashboard();
   }
@@ -58,15 +58,14 @@
 
   /* ---------- log in ---------- */
   function login() {
-    heroTitle(T('Log in'), T('You need an account only for the self-assessment tests. Your results from all four modules are saved to it, even if you take the tests on different days or devices.'));
+    heroTitle(T('Log in'), T('Only for project partners. The materials, activities and tests are open to everyone without an account.'));
     box.innerHTML = '<div class="skt-form-wrap">' + (flash ? msg(flash[0], flash[1]) : '') +
       '<form class="skt-form" id="f-login" novalidate>' +
       '<label>' + esc(T('E-mail')) + '<input type="email" name="email" autocomplete="email" required></label>' +
       '<label>' + esc(T('Password')) + '<input type="password" name="password" autocomplete="current-password" required></label>' +
       '<label class="skt-chk"><input type="checkbox" name="remember" checked> ' + esc(T('Keep me logged in')) + '</label>' +
       '<button class="btn btn-primary" type="submit">' + esc(T('Log in')) + '</button><div class="f-out"></div></form>' +
-      '<p><a href="#" data-view="reset">' + esc(T('Forgot your password?')) + '</a></p>' +
-      '<p>' + esc(T('No account yet?')) + ' <a href="#" data-view="register">' + esc(T('Create a free account')) + '</a></p></div>';
+      '<p><a href="#" data-view="reset">' + esc(T('Forgot your password?')) + '</a></p></div>';
     flash = null;
     var f = document.getElementById('f-login');
     f.addEventListener('submit', function (e) {
@@ -86,54 +85,7 @@
         });
       }).catch(function (err) {
         out.innerHTML = msg(SK.errText(err), 'err');
-        if (/not confirmed/i.test(err.message || '')) out.innerHTML += '<p><button type="button" class="btn btn-ghost" id="resend">' + esc(T('Send the e-mail again')) + '</button></p>';
-        var rs = document.getElementById('resend');
-        if (rs) rs.onclick = function () { resend(String(d.get('email')).trim(), out); };
       }).then(function () { busy(f, false); });
-    });
-  }
-  function resend(email, out) {
-    SK.db.auth.resend({ type: 'signup', email: email, options: { emailRedirectTo: base + here + (next ? '?next=' + encodeURIComponent(next) : '') } }).then(function (r) {
-      out.innerHTML = r.error ? msg(SK.errText(r.error), 'err') : msg(T('We have sent you a new confirmation e-mail.'), 'ok');
-    });
-  }
-
-  /* ---------- register ---------- */
-  function register() {
-    heroTitle(T('Create a free account'), T('You need an account only for the self-assessment tests. Your results from all four modules are saved to it, even if you take the tests on different days or devices.'));
-    box.innerHTML = '<div class="skt-form-wrap"><form class="skt-form" id="f-reg" novalidate>' +
-      '<label>' + esc(T('E-mail')) + '<input type="email" name="email" autocomplete="email" required></label>' +
-      '<label>' + esc(T('Password')) + ' <small>' + esc(T('at least 8 characters')) + '</small><input type="password" name="password" autocomplete="new-password" minlength="8" required></label>' +
-      '<fieldset class="skt-roles"><legend>' + esc(T('I am')) + '</legend>' +
-      '<label class="skt-chk"><input type="radio" name="role" value="learner"> ' + esc(T('Student / learner')) + '</label>' +
-      '<label class="skt-chk"><input type="radio" name="role" value="teacher"> ' + esc(T('Teacher / trainer')) + '</label></fieldset>' +
-      '<label>' + esc(T('Country')) + '<select name="country" required>' + countryOpts('') + '</select></label>' +
-      '<label>' + esc(T('School or organisation')) + ' <small>' + esc(T('optional')) + '</small><input type="text" name="school" maxlength="200" autocomplete="organization"></label>' +
-      '<label class="skt-chk"><input type="checkbox" name="consent" required> <span>' + esc(T('I agree that my e-mail, role, country, school and test results are stored for the SustainaKit project reporting.')) + ' <a href="' + PRIVACY + '" target="_blank" rel="noopener">' + esc(T('Privacy policy')) + '</a></span></label>' +
-      '<button class="btn btn-primary" type="submit">' + esc(T('Create account')) + '</button><div class="f-out"></div></form>' +
-      '<p>' + esc(T('Already registered?')) + ' <a href="#" data-view="">' + esc(T('Log in')) + '</a></p></div>';
-    var f = document.getElementById('f-reg');
-    f.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var d = new FormData(f), out = f.querySelector('.f-out'), email = String(d.get('email') || '').trim(), pw = String(d.get('password') || '');
-      var err = !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? T('Please enter a valid e-mail address.') :
-        pw.length < 8 ? T('The password must have at least 8 characters.') :
-        (!d.get('role') || !d.get('country')) ? T('Please choose your role and country.') :
-        !d.get('consent') ? T('Please agree to the privacy policy.') : '';
-      if (err) { out.innerHTML = msg(err, 'err'); return; }
-      busy(f, true);
-      SK.db.auth.signUp({ email: email, password: pw, options: {
-        emailRedirectTo: base + here + (next ? '?next=' + encodeURIComponent(next) : ''),
-        data: { role: d.get('role'), country: d.get('country'), school: String(d.get('school') || '').trim(), lang: SK.lang, consent: true }
-      } }).then(function (r) {
-        if (r.error) throw r.error;
-        if (r.data.session) { SK.user = r.data.user; SK.session = r.data.session; SK.refreshHeader(); flash = [T('Your account has been created. You can now take the tests.'), 'ok']; return route(); }
-        if (r.data.user && r.data.user.identities && r.data.user.identities.length === 0) throw new Error('already registered');
-        box.innerHTML = '<div class="skt-form-wrap">' + msg(T('Your account has been created. We have sent you an e-mail – please open the link in it to confirm your address.'), 'ok') +
-          '<h2>' + esc(T('Please confirm your e-mail address')) + '</h2><p>' + esc(T('We have sent you an e-mail with a confirmation link. Open it, then come back to this page.')) + '</p>' +
-          '<p><button type="button" class="btn btn-ghost" id="resend">' + esc(T('Send the e-mail again')) + '</button></p><div class="f-out"></div></div>';
-        document.getElementById('resend').onclick = function () { resend(email, box.querySelector('.f-out')); };
-      }).catch(function (er) { out.innerHTML = msg(SK.errText(er), 'err'); busy(f, false); });
     });
   }
 
