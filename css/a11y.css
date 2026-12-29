@@ -1,0 +1,47 @@
+/* ===== Skip link ===== */
+.skip-link{position:fixed;left:12px;top:-80px;z-index:1000;background:#000;color:#fff;font-weight:600;padding:12px 20px;border-radius:0 0 12px 12px;text-decoration:none}
+.skip-link:focus{top:0;outline:3px solid #F9A825;outline-offset:2px}
+main:focus{outline:none}
+main{scroll-margin-top:0}
+
+/* ===== High contrast button (top strip) ===== */
+.contrast-btn{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;font:600 .75rem/1 Inter,sans-serif;color:#1B2A1E;background:none;border:1px solid #5b6659;border-radius:999px;cursor:pointer}
+.contrast-btn[aria-pressed=true]{background:#000;border-color:#000;color:#fff}
+.contrast-btn:focus-visible{outline-offset:0}
+@media (max-width:480px){.contrast-btn{width:32px;padding:0;justify-content:center}.contrast-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+
+/* ===== Page text of the flipbooks, for screen readers ===== */
+.fb-text{white-space:normal}
+
+/* ===== High contrast: black on white, text at least 7:1 ===== */
+html[data-contrast=high]{
+  --cream:#fff;--paper:#fff;--ink:#000;--muted:#000;--line:#000;
+  --green:#003d06;--green-d:#002b04;--brand:#003d06;--terra:#7a2400;
+}
+/* text that the normal design fades out */
+html[data-contrast=high] :is(.card .num,.card p,.stat span,.cta-box p,.mc-subt,.mc-meta,.vid-soon span,.hb-doc i,.fb-toc button i,.post.off,.ix-fw span,.ix-run-top,.ix-run-lbl,.ix-run-steps button.done){opacity:1}
+/* orange and light green areas with white text */
+html[data-contrast=high] :is(.c2,.chip.on.p-SOC,.ix-score.sm button.on){background:var(--terra);border-color:var(--terra)}
+html[data-contrast=high] .fw-CE{--fw:#7a2400}
+html[data-contrast=high] .fw-F2F{--fw:#00425c}
+html[data-contrast=high] .fw-SK{--fw:#4a3700}
+html[data-contrast=high] .chip.on.p-ENV{background:var(--green);border-color:var(--green)}
+html[data-contrast=high] .vid-soon{background:var(--green)}
+html[data-contrast=high] .card .status{background:rgba(0,0,0,.25)}
+html[data-contrast=high] .c3 .status{background:#fff}
+html[data-contrast=high] :is(.fb-toc button:not(.on),.fb-btn,.fb-nav){background:#000;border:1px solid #fff}
+html[data-contrast=high] .ix-tabs a.ix-test small{color:#fff}
+/* text on yellow */
+html[data-contrast=high] :is(.mc-badge,.mc-q,.mc-q small,.mc-q .mc-q2,.fb-toc button.on){color:#000}
+/* status colours in the text */
+html[data-contrast=high] :is(.ix-gap,.ad-err){color:#8b0000}
+html[data-contrast=high] :is(.chip.on.sus){color:#003d06}
+html[data-contrast=high] :is(.chip.on.uns){color:#7a0000}
+html[data-contrast=high] :is(.prose p,.prose ul,.prose ol,.ix-steps p,.ix-story span){color:#000}
+html[data-contrast=high] .rl{fill:#000}
+html[data-contrast=high] .rg{stroke:#555}
+html[data-contrast=high] header{background:#fff;backdrop-filter:none;border-color:#000}
+html[data-contrast=high] .qz-bar{background:#fff;backdrop-filter:none}
+/* links in running text and the keyboard focus stay visible without relying on colour */
+html[data-contrast=high] :is(.prose a,.crumbs a,footer li a,.fb-pagelink){text-decoration:underline}
+html[data-contrast=high] :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #000;outline-offset:2px;box-shadow:0 0 0 8px #F9A825}

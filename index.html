@@ -14,11 +14,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=20261221">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/a11y.css">
+<script src="js/a11y.js"></script>
 <style>@media (max-width:640px){footer .eu{flex-direction:column!important;align-items:stretch!important;gap:14px}footer .eu>div{align-self:flex-start;max-width:100%}footer .eu p{max-width:none!important;width:100%}}</style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header id="top">
-  <div class="eu-strip"><div class="wrap"><span class="eu-mini" aria-hidden="true"></span>Co-funded by the European Union<span class="eu-extra"> · Erasmus+ KA220-VET · Project No. 2024-1-SK01-KA220-VET-000243313</span></div></div>
+  <div class="eu-strip"><div class="wrap" lang="en"><span class="eu-mini" aria-hidden="true"></span>Co-funded by the European Union<span class="eu-extra"> · Erasmus+ KA220-VET · Project No. 2024-1-SK01-KA220-VET-000243313</span></div></div>
   <div class="wrap nav">
     <a href="index.html" class="logo" aria-label="SustainaKit home"><img class="ic" src="img/logo-icon.png" alt=""><img class="wm" src="img/logo-word.png" alt="SustainaKit"></a>
     <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -28,7 +31,7 @@
     </ul>
   </div>
 </header>
-<main>
+<main id="main" tabindex="-1" lang="en">
 
 <!-- HERO -->
 <section class="hero">
@@ -169,7 +172,7 @@
 </div></div></section>
 
 </main>
-<footer>
+<footer lang="en">
   <div class="wrap">
     <div class="foot-top">
       <div>

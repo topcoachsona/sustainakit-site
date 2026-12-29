@@ -143,12 +143,12 @@
       rows.forEach(function (x) { if (x.lang === SK.lang || !have[x.module]) have[x.module] = x; });
       cards.forEach(function (c) {
         var m = +c.id.replace('module-', ''), row = have[m];
-        if (row) { c.innerHTML = row.html; c.classList.add('in'); }
+        if (row) { c.innerHTML = row.html; c.lang = row.lang; c.classList.add('in'); }
         if (SK.lang !== 'en' && (!row || row.lang !== SK.lang)) missing++;
       });
       if (missing) {
         var wrap = document.querySelector('.mc-wrap');
-        if (wrap) wrap.insertAdjacentHTML('beforebegin', '<p class="skt-msg skt-msg-info sk-fallback">' + SK.esc(SK.t('This part is not yet available in your language. It is shown in English.')) + '</p>');
+        if (wrap) wrap.insertAdjacentHTML('beforebegin', '<p class="skt-msg skt-msg-info sk-fallback" lang="' + SK.lang + '">' + SK.esc(SK.t('This part is not yet available in your language. It is shown in English.')) + '</p>');
       }
     });
   }
