@@ -8,7 +8,7 @@
 .intro-mod .lo-grid{padding:0 22px 22px}
 .lo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .lo-m{border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.lo-m h4{font-family:Fraunces,serif;font-size:1.05rem;color:var(--green);margin-bottom:8px}
+.lo-m h3{line-height:inherit;font-weight:700;letter-spacing:normal;font-family:Fraunces,serif;font-size:1.05rem;color:var(--green);margin-bottom:8px}
 .lo-m table{width:100%;border-collapse:collapse;font-size:.88rem;table-layout:fixed}
 .lo-m th{text-align:left;font-size:.76rem;color:var(--muted);padding:4px 10px 6px 0}
 .lo-m td{vertical-align:top;padding:8px 10px 8px 0;border-top:1px solid var(--line)}

@@ -42,13 +42,13 @@
     var html = '', topic = null;
     data.forEach(function (q, i) {
       if (q.topic && q.topic !== topic) { topic = q.topic; html += '<h2 class="qz-topic">' + esc(T('Topic {0}', topic)) + '</h2>'; }
-      var b = '';
-      if (q.type === 'mc') b = '<div class="qz-opts">' + q.opts.map(function (o, j) { return '<label class="qz-opt"><input type="radio" name="q' + i + '" value="' + j + '"><span class="qz-l">' + L[j] + '</span><span>' + esc(o) + '</span></label>'; }).join('') + '</div>';
-      if (q.type === 'tf') b = '<div class="qz-opts qz-tf">' + [['true', T('True')], ['false', T('False')]].map(function (v) { return '<label class="qz-opt"><input type="radio" name="q' + i + '" value="' + v[0] + '"><span>' + esc(v[1]) + '</span></label>'; }).join('') + '</div>';
-      if (q.type === 'cat' || q.type === 'order') b = '<div class="qz-rows">' + q.items.map(function (it, j) { return '<div class="qz-row"><span>' + esc(it) + '</span><select data-j="' + j + '" aria-label="' + esc(it) + '"><option value="">' + esc(T('Choose…')) + '</option>' + q.cats.map(function (c) { return '<option value="' + esc(c) + '">' + esc((q.catnames || {})[c] || c) + '</option>'; }).join('') + '</select></div>'; }).join('') + '</div>';
-      if (q.type === 'match') b = '<ol class="qz-key">' + q.right.map(function (r, j) { return '<li><b>' + esc(q.rkeys[j]) + '</b> ' + esc(r) + '</li>'; }).join('') + '</ol><div class="qz-rows">' + q.left.map(function (it, j) { return '<div class="qz-row"><span>' + esc(it) + '</span><select data-j="' + j + '" aria-label="' + esc(it) + '"><option value="">' + esc(T('Choose…')) + '</option>' + q.rkeys.map(function (k) { return '<option>' + esc(k) + '</option>'; }).join('') + '</select></div>'; }).join('') + '</div>';
+      var b = '', by = 'aria-labelledby="qz-h' + i + '"';
+      if (q.type === 'mc') b = '<div class="qz-opts" role="radiogroup" ' + by + '>' + q.opts.map(function (o, j) { return '<label class="qz-opt"><input type="radio" name="q' + i + '" value="' + j + '"><span class="qz-l">' + L[j] + '</span><span>' + esc(o) + '</span></label>'; }).join('') + '</div>';
+      if (q.type === 'tf') b = '<div class="qz-opts qz-tf" role="radiogroup" ' + by + '>' + [['true', T('True')], ['false', T('False')]].map(function (v) { return '<label class="qz-opt"><input type="radio" name="q' + i + '" value="' + v[0] + '"><span>' + esc(v[1]) + '</span></label>'; }).join('') + '</div>';
+      if (q.type === 'cat' || q.type === 'order') b = '<div class="qz-rows" role="group" ' + by + '>' + q.items.map(function (it, j) { return '<div class="qz-row"><span>' + esc(it) + '</span><select data-j="' + j + '" data-label="' + esc(it) + '" aria-label="' + esc(it) + '"><option value="">' + esc(T('Choose…')) + '</option>' + q.cats.map(function (c) { return '<option value="' + esc(c) + '">' + esc((q.catnames || {})[c] || c) + '</option>'; }).join('') + '</select></div>'; }).join('') + '</div>';
+      if (q.type === 'match') b = '<ol class="qz-key">' + q.right.map(function (r, j) { return '<li><b>' + esc(q.rkeys[j]) + '</b> ' + esc(r) + '</li>'; }).join('') + '</ol><div class="qz-rows" role="group" ' + by + '>' + q.left.map(function (it, j) { return '<div class="qz-row"><span>' + esc(it) + '</span><select data-j="' + j + '" data-label="' + esc(it) + '" aria-label="' + esc(it) + '"><option value="">' + esc(T('Choose…')) + '</option>' + q.rkeys.map(function (k) { return '<option>' + esc(k) + '</option>'; }).join('') + '</select></div>'; }).join('') + '</div>';
       if (q.type === 'card') b = '<p class="qz-note">' + esc(T('This task uses the printed card set from the Toolkit and is checked in class. Compare your result with the answer key.')) + '</p><p class="qz-ans" hidden></p>';
-      html += '<article class="qz-q" data-i="' + i + '"><div class="qz-head"><span class="qz-num">' + esc(q.num || i + 1) + '</span><span class="pill">' + esc(q.label || TYPES[q.type]) + '</span></div><h3>' + esc(q.q) + '</h3>' + b + '<div class="qz-fb" hidden></div></article>';
+      html += '<article class="qz-q" data-i="' + i + '"><div class="qz-head"><span class="qz-num">' + esc(q.num || i + 1) + '</span><span class="pill">' + esc(q.label || TYPES[q.type]) + '</span></div><h3 id="qz-h' + i + '">' + esc(q.q) + '</h3>' + b + '<div class="qz-fb" hidden></div></article>';
     });
     html += '<div class="qz-bar"><button type="button" class="btn btn-primary" id="qz-check">' + esc(T('Check my answers')) + '</button><button type="button" class="btn btn-ghost" id="qz-reset" hidden>' + esc(T('Try again')) + '</button><p id="qz-score" aria-live="polite"></p></div>';
     root.innerHTML = html;
@@ -74,7 +74,15 @@
       (c.wrong || []).map(function (w) { return w.label + ' → ' + w.exp.join(' ' + T('or') + ' '); }).join('; ');
   }
 
+  /* right and wrong are shown by colour: say them as text for screen readers too */
+  function mark(el, text) { el.insertAdjacentHTML('beforeend', '<span class="sr-only qz-mark"> (' + esc(text) + ')</span>'); }
+  function unmark() {
+    root.querySelectorAll('.qz-mark').forEach(function (x) { x.remove(); });
+    root.querySelectorAll('.qz-row select').forEach(function (s) { s.setAttribute('aria-label', s.dataset.label); });
+  }
+
   function paint(res) {
+    unmark();
     res.items.forEach(function (it, i) {
       var q = data[i], el = root.querySelector('.qz-q[data-i="' + i + '"]'), fb = el.querySelector('.qz-fb');
       if (it.card) {
@@ -87,10 +95,12 @@
           var inp = o.querySelector('input'), v = q.type === 'mc' ? +inp.value : inp.value === 'true';
           var isA = v === it.marks.answer;
           o.classList.toggle('is-right', isA); o.classList.toggle('is-wrong', !isA && inp.checked);
+          if (isA) mark(o.lastElementChild, T('Correct.')); else if (inp.checked) mark(o.lastElementChild, T('Not quite.'));
         });
       } else {
         el.querySelectorAll('select').forEach(function (s, j) {
           var g = it.marks.rows[j]; s.classList.toggle('is-right', g); s.classList.toggle('is-wrong', !!s.value && !g);
+          if (g || s.value) s.setAttribute('aria-label', s.dataset.label + ' (' + (g ? T('Correct.') : T('Not quite.')) + ')');
         });
       }
       el.classList.toggle('ok', it.right); el.classList.toggle('bad', !it.right);
@@ -102,13 +112,15 @@
 
   function check() {
     var btn = document.getElementById('qz-check'), msg = document.getElementById('qz-score');
-    btn.disabled = true;
+    if (btn.getAttribute('aria-disabled')) return;
+    btn.setAttribute('aria-disabled', 'true');  // not "disabled": that would throw the keyboard focus to the top of the page
     msg.textContent = T('Checking…');
     SK.db.rpc('submit_test', { p_module: M, p_lang: SK.lang, p_answers: collect() }).then(function (r) {
       if (r.error) throw r.error;
       var res = r.data;
       paint(res);
-      msg.innerHTML = esc(T('Your score:')) + ' <b>' + res.score + ' / ' + res.max + '</b>' + (res.missing ? ' · ' + esc(res.missing > 1 ? T('{0} questions left unanswered', res.missing) : T('1 question left unanswered')) : '');
+      msg.innerHTML = esc(T('Your score:')) + ' <b>' + res.score + ' / ' + res.max + '</b>' + (res.missing ? ' · ' + esc(res.missing > 1 ? T('{0} questions left unanswered', res.missing) : T('1 question left unanswered')) :
+        '<span class="sr-only">. ' + esc(res.passed ? T('Test passed') : T('Test completed')) + '</span>');
       document.getElementById('qz-reset').hidden = false;
       done(res);
       msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -116,7 +128,7 @@
       msg.textContent = (e && (e.code === '28000' || e.code === 'PGRST301' || /JWT/i.test(e.message || ''))) ?
         T('Your session has expired. Please reload the page and log in again.') :
         T('The answers could not be checked. Please check your connection and try again.');
-    }).then(function () { btn.disabled = false; });
+    }).then(function () { btn.removeAttribute('aria-disabled'); });
   }
 
   function done(res) {
@@ -134,6 +146,7 @@
   }
 
   function reset() {
+    unmark();
     root.querySelectorAll('input').forEach(function (x) { x.checked = false; });
     root.querySelectorAll('select').forEach(function (x) { x.value = ''; });
     root.querySelectorAll('.is-right,.is-wrong').forEach(function (x) { x.classList.remove('is-right', 'is-wrong'); });
@@ -142,5 +155,6 @@
     document.getElementById('qz-score').textContent = ''; document.getElementById('qz-reset').hidden = true;
     var d = document.getElementById('qz-done'); if (d) d.remove();
     window.scrollTo({ top: root.getBoundingClientRect().top + scrollY - 120, behavior: 'smooth' });
+    var h = document.getElementById('qz-h0'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
   }
 })();
