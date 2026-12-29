@@ -117,7 +117,7 @@
   }, true);
 
   /* ---------- header: translated menu, language switch, account link ---------- */
-  var NAV = { 'about.html': 'About', 'partners.html': 'Partners', 'handbook.html': 'Handbook', 'toolkit.html': 'Toolkit', 'news.html': 'News', 'contact.html': 'Contact' };
+  var NAV = { 'index.html': 'Home', 'about.html': 'About', 'partners.html': 'Partners', 'handbook.html': 'Handbook', 'toolkit.html': 'Toolkit', 'news.html': 'News', 'contact.html': 'Contact' };
   function header() {
     var menu = document.getElementById('menu');
     if (!menu || menu.querySelector('.sk-lang')) return;

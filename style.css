@@ -774,3 +774,5 @@ html.fb-lock,html.fb-lock body{overflow:hidden}
 }
 .tka-pg{margin:12px 0 4px}
 .fb-toc{position:relative;z-index:6}
+/* small tablets: the menu has seven items, so only the icon of the logo is shown */
+@media (max-width:820px) and (min-width:641px){.nav ul{gap:12px}.nav ul a{font-size:.82rem;white-space:nowrap}.nav .btn{padding:8px 12px}.logo img.wm{display:none}}
