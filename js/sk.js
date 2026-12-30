@@ -165,22 +165,24 @@
     });
   }
 
-  /* ---------- Interactive Module 1: activity texts in the chosen language, then start the app ---------- */
+  /* ---------- Interactive activities: texts in the chosen language, then start the app ---------- */
   function interactive() {
     var app = document.getElementById('ix');
     if (!app) return;
     app.dataset.module = app.dataset.module || '1';
-    app.dataset.test = app.dataset.test || 'test-module-1.html';
-    app.dataset.handbook = app.dataset.handbook || 'handbook.html#module-1';
-    var start = function (data) {
+    app.dataset.test = app.dataset.test || 'test-module-' + app.dataset.module + '.html';
+    app.dataset.handbook = app.dataset.handbook || 'handbook.html#module-' + app.dataset.module;
+    var start = function (data, lang) {
       window.SK_IXD = data || {};
-      var s = document.createElement('script'); s.src = 'interactive.js'; document.body.appendChild(s);
+      document.getElementById('main').lang = lang || 'en';   // language of the content, for screen readers and read-aloud
+      var files = app.dataset.module === '1' ? ['interactive.js'] : ['activities-data.js', 'activities.js'];
+      files.forEach(function (f) { var s = document.createElement('script'); s.src = f; s.async = false; document.body.appendChild(s); });
     };
     if (!SK.db) return start({});
     SK.db.from('modules').select('lang,activities').eq('module', +app.dataset.module).in('lang', [SK.lang, 'en']).not('activities', 'is', null).then(function (r) {
       var rows = r.data || [], row = rows.filter(function (x) { return x.lang === SK.lang; })[0] || rows[0];
       if (SK.lang !== 'en' && (!row || row.lang !== SK.lang)) app.insertAdjacentHTML('beforebegin', '<p class="skt-msg skt-msg-info sk-fallback">' + SK.esc(SK.t('This part is not yet available in your language. It is shown in English.')) + '</p>');
-      start(row ? row.activities : {});
+      start(row ? row.activities : {}, row && row.lang);
     }, function () { start({}); });
   }
 

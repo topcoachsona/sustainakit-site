@@ -19,3 +19,4 @@
 .part-c span{font-size:.9rem;color:var(--muted);margin-bottom:4px}
 .part-c a{font-weight:600;font-size:.92rem}
 @media (max-width:800px){.lo-grid,.parts{grid-template-columns:1fr}}
+.vid-img{width:100%;border-radius:14px}

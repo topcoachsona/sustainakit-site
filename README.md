@@ -8,7 +8,7 @@ This is the whole SustainaKit website, with the same design and pages as the pro
 | Everything, including the tests, is open **without an account**. Only project partners log in (at `admin.html`) | `quiz.js`, `account.html` |
 | Tests scored **on the server** (the answer key never reaches the browser). The score is saved anonymously for the statistics. A score ≥ 70 % gives a printable certificate with a completion code, available right after the test | `quiz.js`, `supabase/schema.sql` |
 | Partner accounts, and accounts created before the tests were opened: earlier results, profile, password change, account deletion (GDPR) | `account.html` |
-| Learner / Teacher modes in interactive Module 1. Activities count as "opened" and "completed" | `interactive.js` |
+| Learner / Teacher modes in the interactive activities (Module 1: `interactive.js`; Modules 2–4: `activities.js`, texts in `activities-data.js`). Activities count as "opened" and "completed" | `interactive.js` |
 | Tracking of visits, downloads, video plays, activities and test starts, **anonymous and logged-in separately**. No cookies and no stored IP addresses | `js/sk.js` |
 | 5 languages (EN, SK, ES, IT, EL): language switch in the menu, translated interface, and Toolkit texts per language edited by partners | `i18n/*.json`, `admin.html` |
 | Partner area: statistics with filters (period, language, country, role), CSV export, print to PDF | `admin.html` |
@@ -77,7 +77,7 @@ Every later change pushed to GitHub is published automatically.
 The prototype's videos and the two big PDFs were too large to copy out of the prototype artifact. Copy them from your own files into these folders before uploading to GitHub (the names must match exactly):
 
 ```
-videos/module-1-food-waste.mp4
+videos/module-1-food-waste.mp4   (still missing: the pages show its poster image until it is added)
 videos/module-1.mp4
 videos/module-2.mp4
 videos/module-3.mp4
