@@ -45,7 +45,7 @@
   .badge{position:absolute;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:.85rem;font-weight:600;box-shadow:0 10px 30px -15px rgba(0,0,0,.25);display:flex;align-items:center;gap:8px}
   .badge b{font-family:Fraunces,serif;font-size:1.3rem;color:var(--orange)}
   .b1{top:5%;left:-5%} .b2{bottom:5%;right:-3%} .b3{top:3%;right:2%} .b4{top:47%;right:-9%} .b5{bottom:14%;left:-9%} .b6{top:42%;left:-12%}
-  .badge{animation:pop .7s cubic-bezier(.34,1.56,.64,1) backwards var(--d,0s),bob 5.5s ease-in-out infinite calc(var(--d,0s) + .7s);transition:scale .25s,box-shadow .25s,border-color .25s;cursor:default;z-index:2}
+  .badge{animation:pop .7s cubic-bezier(.34,1.56,.64,1) backwards var(--d,0s),bob 5.5s ease-in-out infinite calc(var(--d,0s) + .7s);transition:scale .25s,box-shadow .25s,border-color .25s;cursor:pointer;z-index:2;font-family:inherit;line-height:inherit;color:inherit;text-align:left}
   .b2,.b4,.b6{animation-duration:.7s,6.5s}
   .badge:hover{scale:1.12;box-shadow:0 18px 36px -16px rgba(31,42,34,.45);border-color:var(--brand);z-index:3}
   .hero-art .badge svg{position:static;inset:auto;width:15px;height:15px}
@@ -776,3 +776,22 @@ html.fb-lock,html.fb-lock body{overflow:hidden}
 .fb-toc{position:relative;z-index:6}
 /* small tablets: the menu has seven items, so only the icon of the logo is shown */
 @media (max-width:820px) and (min-width:641px){.nav ul{gap:12px}.nav ul a{font-size:.82rem;white-space:nowrap}.nav .btn{padding:8px 12px}.logo img.wm{display:none}}
+
+/* Home page: the labels around the logo open a pop-up */
+.badge:hover,.badge:focus-visible{animation-play-state:paused}
+.badge:focus-visible{outline:3px solid var(--green);outline-offset:3px;z-index:3}
+.pop{position:fixed;inset:0;margin:auto;width:min(480px,calc(100vw - 32px));height:fit-content;max-height:calc(100dvh - 32px);overflow:auto;border:1px solid var(--line);border-radius:24px;background:var(--paper);color:var(--ink);padding:32px;box-shadow:0 30px 70px -20px rgba(0,0,0,.5)}
+.pop::backdrop{background:rgba(20,40,24,.55)}
+.pop[open]{animation:popIn .25s ease-out}
+@keyframes popIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.pop .eyebrow{padding-right:44px}
+.pop h2{font-size:1.65rem;margin:8px 0 14px}
+.pop p:not(.eyebrow){margin-bottom:12px}
+.pop ol{margin:0 0 12px 1.3em}
+.pop li{padding:4px 0}
+.pop li a{color:var(--green);font-weight:600}
+.pop .btn{margin-top:10px}
+.pop-x{position:absolute;top:16px;right:16px;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--cream);color:var(--ink);font:400 1.6rem/1 Inter,sans-serif;cursor:pointer}
+.pop-x:hover{border-color:var(--ink)}
+.pop :is(a,button):focus-visible{outline:3px solid var(--green);outline-offset:2px}
+@media (max-width:480px){.pop{padding:24px 20px}.pop h2{font-size:1.4rem;padding-right:40px}}

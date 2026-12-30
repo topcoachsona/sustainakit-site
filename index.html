@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261221">
+<link rel="stylesheet" href="style.css?v=20261230">
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/a11y.css">
 <script src="js/a11y.js"></script>
@@ -45,19 +45,69 @@
         <a href="about.html" class="btn btn-ghost">About the project</a>
       </div>
     </div>
-    <div class="hero-art reveal" aria-hidden="true">
-      <div class="plate"></div>
+    <div class="hero-art reveal">
+      <div class="plate" aria-hidden="true"></div>
       <img src="img/logo-icon.png" alt="" style="position:absolute;left:50%;top:50%;width:46%;transform:translate(-50%,-52%)">
-      <div class="orbit"></div>
-      <div class="badge b1" style="--d:.2s"><span class="bi"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.2-6"/></svg></span>Local &amp; seasonal</div>
-      <div class="badge b3" style="--d:.45s"><span class="bi"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19H4.8a1.8 1.8 0 0 1-1.6-2.7L7.2 9.5"/><path d="M11 19h8.2a1.8 1.8 0 0 0 1.6-2.7l-1.2-2.1"/><path d="m14 16-3 3 3 3"/><path d="M8.3 13.6 7.2 9.5 3.1 10.6"/><path d="m9.3 5.8 1.2-2.1a1.8 1.8 0 0 1 3.1 0l4 6.8"/><path d="m13.4 9.6 4.1 1.1 1.1-4.1"/></svg></span>Zero food waste</div>
-      <div class="badge b4" style="--d:.7s"><span class="bi"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7z"/></svg></span>Less energy &amp; water</div>
-      <div class="badge b2" style="--d:.95s"><b>KM 0</b> cooking education</div>
-      <div class="badge b5" style="--d:1.2s"><span class="bi"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg></span>4 learning modules</div>
-      <div class="badge b6" style="--d:1.45s"><span class="bi"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>Erasmus+ VET</div>
+      <div class="orbit" aria-hidden="true"></div>
+      <button type="button" class="badge b1" style="--d:.2s" aria-haspopup="dialog" data-pop="pop-seasonal"><span class="bi"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.2-6"/></svg></span>Local &amp; seasonal</button>
+      <button type="button" class="badge b3" style="--d:.45s" aria-haspopup="dialog" data-pop="pop-waste"><span class="bi"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19H4.8a1.8 1.8 0 0 1-1.6-2.7L7.2 9.5"/><path d="M11 19h8.2a1.8 1.8 0 0 0 1.6-2.7l-1.2-2.1"/><path d="m14 16-3 3 3 3"/><path d="M8.3 13.6 7.2 9.5 3.1 10.6"/><path d="m9.3 5.8 1.2-2.1a1.8 1.8 0 0 1 3.1 0l4 6.8"/><path d="m13.4 9.6 4.1 1.1 1.1-4.1"/></svg></span>Zero food waste</button>
+      <button type="button" class="badge b4" style="--d:.7s" aria-haspopup="dialog" data-pop="pop-energy"><span class="bi"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7z"/></svg></span>Less energy &amp; water</button>
+      <button type="button" class="badge b2" style="--d:.95s" aria-haspopup="dialog" data-pop="pop-km0"><b>KM 0</b> cooking education</button>
+      <button type="button" class="badge b5" style="--d:1.2s" aria-haspopup="dialog" data-pop="pop-modules"><span class="bi"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg></span>4 learning modules</button>
+      <button type="button" class="badge b6" style="--d:1.45s" aria-haspopup="dialog" data-pop="pop-erasmus"><span class="bi"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>Erasmus+ VET</button>
     </div>
   </div>
 </section>
+
+<!-- Pop-ups of the labels around the logo (opened in main.js) -->
+<dialog class="pop" id="pop-seasonal" aria-labelledby="pop-seasonal-t">
+  <button type="button" class="pop-x" aria-label="Close">×</button>
+  <p class="eyebrow">Local &amp; seasonal</p>
+  <h2 id="pop-seasonal-t">Cook what grows nearby, when it grows</h2>
+  <p>Seasonal food is harvested at its natural time of year. A menu built on it changes with spring, summer, autumn and winter.</p>
+  <p>Local sourcing is easy in August and difficult in March, so a sustainable kitchen plans for the whole year and preserves the summer surplus.</p>
+  <a href="handbook.html#page-78" class="btn btn-primary">Seasonality in the Handbook, p. 78 →</a>
+</dialog>
+<dialog class="pop" id="pop-waste" aria-labelledby="pop-waste-t">
+  <button type="button" class="pop-x" aria-label="Close">×</button>
+  <p class="eyebrow">Zero food waste</p>
+  <h2 id="pop-waste-t">Use everything, throw away less</h2>
+  <p>The EU generates more than 58 million tonnes of food waste each year, about 130 kg per person.</p>
+  <p>Kitchens can change that with good storage, careful planning and creative use of leftovers. SustainaKit teaches these habits step by step.</p>
+  <a href="toolkit.html#module-3" class="btn btn-primary">Food waste activities in the Toolkit →</a>
+</dialog>
+<dialog class="pop" id="pop-energy" aria-labelledby="pop-energy-t">
+  <button type="button" class="pop-x" aria-label="Close">×</button>
+  <p class="eyebrow">Less energy &amp; water</p>
+  <h2 id="pop-energy-t">Small habits, big savings</h2>
+  <p>A lid on the pot roughly halves the energy needed to reach and hold the boil. Using only the water the recipe needs and running full dishwasher loads costs nothing.</p>
+  <p>Learners check their own kitchen and find out where energy and water are lost.</p>
+  <a href="toolkit.html#module-4" class="btn btn-primary">Energy and water activities in the Toolkit →</a>
+</dialog>
+<dialog class="pop" id="pop-km0" aria-labelledby="pop-km0-t">
+  <button type="button" class="pop-x" aria-label="Close">×</button>
+  <p class="eyebrow">KM&nbsp;0 cooking education</p>
+  <h2 id="pop-km0-t">Food from close to home</h2>
+  <p>KM&nbsp;0 (zero-kilometre) food is produced, processed and sold close to where it is eaten, usually within about 100 km, with at most one intermediary between the producer and the kitchen.</p>
+  <p>SustainaKit brings this way of cooking into vocational schools.</p>
+  <a href="handbook.html#page-74" class="btn btn-primary">KM&nbsp;0 products in the Handbook, p. 74 →</a>
+</dialog>
+<dialog class="pop" id="pop-modules" aria-labelledby="pop-modules-t">
+  <button type="button" class="pop-x" aria-label="Close">×</button>
+  <p class="eyebrow">4 learning modules</p>
+  <h2 id="pop-modules-t">Theory and practice, side by side</h2>
+  <p>The Handbook gives the theory and the Toolkit the practice. Both have the same four modules:</p>
+  <ol><li><a href="toolkit.html#module-1">Sustainability in Culinary VET Centres</a></li><li><a href="toolkit.html#module-2">Responsible Consumption</a></li><li><a href="toolkit.html#module-3">Food Waste and KM0 Products</a></li><li><a href="toolkit.html#module-4">Less-Consuming Culinary Techniques</a></li></ol>
+  <a href="toolkit.html" class="btn btn-primary">Open the Toolkit →</a>
+</dialog>
+<dialog class="pop" id="pop-erasmus" aria-labelledby="pop-erasmus-t">
+  <button type="button" class="pop-x" aria-label="Close">×</button>
+  <p class="eyebrow">Erasmus+ VET</p>
+  <h2 id="pop-erasmus-t">A European partnership for cooking schools</h2>
+  <p>SustainaKit is an Erasmus+ Cooperation Partnership in Vocational Education and Training (VET), co-funded by the European Union.</p>
+  <p>Seven organisations from five countries work together. All results are free and open to everyone.</p>
+  <a href="about.html" class="btn btn-primary">About the project →</a>
+</dialog>
 
 <!-- STATS -->
 <div class="stats">
@@ -210,6 +260,6 @@
 <script src="js/config.js"></script>
 <script src="js/vendor/supabase.js"></script>
 <script src="js/sk.js"></script>
-<script src="main.js"></script>
+<script src="main.js?v=20261230"></script>
 </body>
 </html>

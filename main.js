@@ -88,3 +88,16 @@ document.querySelectorAll('[data-share]').forEach(function(box){
   addEventListener('scroll',chk,{passive:true});chk();
   b.addEventListener('click',function(){var r=matchMedia('(prefers-reduced-motion: reduce)').matches;scrollTo({top:0,behavior:r?'auto':'smooth'})});
 })();
+
+// home page: the labels around the logo open a pop-up; it closes with ×, Esc or a click outside
+document.querySelectorAll('[data-pop]').forEach(function(b){
+  var d=document.getElementById(b.dataset.pop);
+  if(!d||!d.showModal)return;
+  b.addEventListener('click',function(){d.showModal()});
+  d.querySelector('.pop-x').addEventListener('click',function(){d.close()});
+  d.addEventListener('click',function(e){
+    if(e.target!==d)return;
+    var r=d.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();
+  });
+});
