@@ -77,7 +77,7 @@ Every later change pushed to GitHub is published automatically.
 The prototype's videos and the two big PDFs were too large to copy out of the prototype artifact. Copy them from your own files into these folders before uploading to GitHub (the names must match exactly):
 
 ```
-videos/module-1-food-waste.mp4   (still missing: the pages show its poster image until it is added)
+videos/module-1-food-waste.mp4
 videos/module-1.mp4
 videos/module-2.mp4
 videos/module-3.mp4
