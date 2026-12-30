@@ -22,8 +22,8 @@
   function pickLang() {
     var q = SK.param('lang'), s = null;
     try { s = localStorage.getItem('sk-lang'); } catch (e) {}
-    var n = (navigator.language || 'en').slice(0, 2).toLowerCase();
-    return [q, s, n, 'en'].filter(function (x) { return x && LANGS[x]; })[0];
+    // The browser language is not used while translations are under construction: visitors start in English.
+    return [q, s, 'en'].filter(function (x) { return x && LANGS[x]; })[0];
   }
   SK.lang = pickLang();
   if (SK.param('lang') === SK.lang) { try { localStorage.setItem('sk-lang', SK.lang); } catch (e) {} }
@@ -144,6 +144,39 @@
     header();
   };
   SK.ready.then(header);
+
+  /* ---------- other languages: "Under construction" notice until the translations are published ---------- */
+  var UC = {
+    sk: ['Stránka sa pripravuje', 'Slovenská verzia stránky sa pripravuje. Medzitým je celý obsah dostupný v angličtine.', 'Pokračovať v angličtine'],
+    es: ['En construcción', 'La versión en español está en preparación. Mientras tanto, todo el contenido está disponible en inglés.', 'Continuar en inglés'],
+    it: ['In costruzione', 'La versione italiana è in preparazione. Nel frattempo tutti i contenuti sono disponibili in inglese.', 'Continua in inglese'],
+    el: ['Υπό κατασκευή', 'Η ελληνική έκδοση ετοιμάζεται. Στο μεταξύ, όλο το περιεχόμενο είναι διαθέσιμο στα αγγλικά.', 'Συνέχεια στα αγγλικά']
+  };
+  function underConstruction() {
+    var here = location.pathname.split('/').pop();
+    if (SK.lang === 'en' || !UC[SK.lang] || here === 'admin.html' || here === 'account.html' || document.getElementById('sk-uc')) return;
+    var c = UC[SK.lang], prev = document.activeElement;
+    var st = document.createElement('style');
+    st.textContent = '#sk-uc{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(20,40,34,.72)}' +
+      '#sk-uc .uc-box{background:#fcf8ed;color:#26322d;max-width:440px;width:100%;border-radius:18px;padding:32px 28px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)}' +
+      '#sk-uc .uc-ico{font-size:40px;line-height:1;margin-bottom:12px}#sk-uc h2{margin:0 0 10px;color:#185c4f;font-size:1.5rem}' +
+      '#sk-uc p{margin:0 0 22px;line-height:1.55}#sk-uc .uc-sub{font-size:.85rem;color:#5d6b64;margin:-12px 0 20px}' +
+      '#sk-uc button{font:inherit;font-weight:600;border:0;border-radius:999px;padding:12px 22px;background:#1d5c2e;color:#fff;cursor:pointer}' +
+      '#sk-uc button:focus-visible{outline:3px solid #f99a00;outline-offset:3px}';
+    document.head.appendChild(st);
+    var d = document.createElement('div');
+    d.id = 'sk-uc';
+    d.innerHTML = '<div class="uc-box" role="dialog" aria-modal="true" aria-labelledby="sk-uc-h" aria-describedby="sk-uc-p" lang="' + SK.lang + '">' +
+      '<div class="uc-ico" aria-hidden="true">🚧</div><h2 id="sk-uc-h">' + SK.esc(c[0]) + '</h2><p id="sk-uc-p">' + SK.esc(c[1]) + '</p>' +
+      '<p class="uc-sub" lang="en">Under construction. The site is available in English.</p>' +
+      '<button type="button">' + SK.esc(c[2]) + '</button></div>';
+    document.body.appendChild(d);
+    var b = d.querySelector('button');
+    b.addEventListener('click', function () { SK.setLang('en'); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Tab') { e.preventDefault(); b.focus(); } if (e.key === 'Escape') SK.setLang('en'); });
+    b.focus();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', underConstruction); else underConstruction();
   document.documentElement.lang = SK.lang;
 
   /* ---------- Toolkit page: module texts in the chosen language (edited by partners in admin.html) ---------- */
